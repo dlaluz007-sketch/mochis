@@ -58,7 +58,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offse
 .cursi{font:600 1.8rem/1 Caveat,cursive;color:var(--pinkSoft);margin:0}
 .pedido h2{font:800 2rem/1.1 "Baloo 2",sans-serif;color:#fff;margin:.1rem 0 .8rem}
 .pedido #tels a{display:inline-block;margin:.25rem;padding:.35rem 1.2rem;border-radius:99px;background:var(--pink);color:#fff;font:800 1.2rem "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.28)}
-.pedido #tels a.wa{display:block;width:max-content;margin:.8rem auto 0;background:#fff;color:var(--brown);font:700 1rem Quicksand,sans-serif}
+.pedido .tel{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.3rem 0}
+.pedido #tels a.wa{background:#fff;color:var(--brown);font:700 1rem Quicksand,sans-serif;display:inline-flex;align-items:center}
+.pedido .sub{margin:0 0 .6rem;opacity:.9}
 footer{text-align:center;color:var(--brown2);font-weight:700;padding:0 1rem 1.4rem}
 .guirnalda{display:none;height:48px;margin-top:-2px;background-repeat:repeat-x;background-size:auto 48px;position:relative;z-index:2;pointer-events:none}
 #deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -69,6 +71,38 @@ footer{text-align:center;color:var(--brown2);font-weight:700;padding:0 1rem 1.4r
 .hero{display:block;width:100%;max-width:640px;margin:.6rem auto 0;border-radius:24px;border:6px solid #fff;box-shadow:0 8px 22px rgba(90,46,34,.22)}
 .frase{display:inline-block;max-width:92%;margin:.7rem 0 0;padding:.3rem 1.1rem;border:2px dashed var(--pink);border-radius:99px;background:rgba(255,249,239,.8);font:600 1.25rem/1.2 Caveat,cursive;color:var(--brown)}
 .hero[hidden],.frase[hidden]{display:none}
+.item,.tile,.chip{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile{position:relative}
+.item{position:relative}
+.item.sel{outline:3px solid var(--pink);outline-offset:-3px}
+.palomita{position:absolute;top:8px;left:8px;width:28px;height:28px;font-size:1rem;line-height:1;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}
+.tile .palomita{top:2px;left:4px}
+.tile.sel .ph2{border-color:var(--pink)}
+.chip.sel{background:var(--pink);color:#fff;border-color:var(--pink)}
+.cant{display:inline-flex;align-items:center;gap:.5rem;align-self:center;margin:.5rem auto 0;background:var(--cream);border:2px solid var(--pink);border-radius:99px;padding:.05rem .3rem;cursor:default}
+.cant button{width:32px;height:32px;border:0;border-radius:50%;background:var(--pink);color:#fff;font:800 1.2rem/1 Quicksand,sans-serif;cursor:pointer}
+.cant span{min-width:1.6rem;text-align:center;font:800 1.1rem "Baloo 2",sans-serif;color:var(--brown)}
+.chip .cant{margin:0 0 0 .4rem;padding:0;border:0;background:none;vertical-align:middle}
+.chip.sel .cant button{background:#fff;color:var(--pink)}.chip.sel .cant span{color:#fff}
+.hint{text-align:center;color:var(--muted);margin:.2rem 0 0;font-size:.92rem}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:.6rem;align-items:center;justify-content:space-between;background:var(--brown);color:#fff;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.25);font-weight:700}
+.barra[hidden]{display:none}
+.barra button,#dPed button.pri{background:var(--pink);color:#fff;border:0;border-radius:99px;padding:.55rem 1.2rem;font:800 1rem "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+body.conBarra{padding-bottom:84px}
+#dPed{border:3px solid var(--brown);border-radius:22px;max-width:480px;width:94%;background:var(--card);color:var(--brown);padding:1.1rem}
+#dPed::backdrop{background:rgba(90,46,34,.55)}
+#dPed h2{font:800 1.6rem "Baloo 2",sans-serif;margin:0}
+#dPed .folio{margin:.1rem 0 .6rem;color:var(--muted)}#dPed .folio b{color:var(--pink);font-size:1.15rem}
+#dPed ul{list-style:none;margin:.4rem 0;padding:0}
+#dPed li{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px dashed var(--line)}
+#dPed li b{color:var(--pink)}
+#dPed .tot{font:800 1.2rem "Baloo 2",sans-serif;text-align:right;margin:.4rem 0}
+#dPed label{display:block;font-weight:700;font-size:.9rem;margin:.6rem 0 .15rem}
+#dPed input{width:100%;padding:.55rem .7rem;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--brown)}
+#dPed .nota{font-size:.85rem;color:var(--muted);margin:.6rem 0}
+#dPed .acc{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+#dPed .acc button.sec,#dPed .acc a.sec{background:transparent;border:2px solid var(--brown);color:var(--brown);border-radius:99px;padding:.45rem 1.1rem;font:700 1rem Quicksand,sans-serif;cursor:pointer;text-decoration:none}
+#dPed .err{color:#b3261e;font-weight:700;min-height:1.2em;margin:.3rem 0 0}
 </style>
 </head>
 <body>
@@ -86,16 +120,36 @@ footer{text-align:center;color:var(--brown2);font-weight:700;padding:0 1rem 1.4r
     <span class="hoy" id="hoy"></span>
   </header>
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
+  <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
   <div id="lista" aria-live="polite"></div>
   <section class="pedido">
     <p class="cursi">¿Se te antojó?</p>
     <h2>¡Pídelo en Mochis!</h2>
+    <p class="sub">¿Pedido mayor o personalizado? Escríbenos directo por WhatsApp.</p>
     <div id="tels"></div>
   </section>
 </div>
 <footer id="pie"></footer>
 <div class="gingham"></div>
 
+<div class="barra" id="barra" hidden><span id="barraTxt"></span><button type="button" id="bVer">Ver mi pedido</button></div>
+<dialog id="dPed" aria-labelledby="pedTit">
+  <div id="vForm">
+    <h2 id="pedTit">Tu pedido</h2>
+    <p class="folio">Folio <b id="folio"></b> · <span id="pedFecha"></span></p>
+    <ul id="pedLista"></ul><p class="tot" id="pedTotal"></p>
+    <label for="cNombre">Tu nombre</label><input id="cNombre" maxlength="60" autocomplete="name">
+    <label for="cDir">Dependencia o dirección</label><input id="cDir" maxlength="120" autocomplete="street-address">
+    <p class="nota">Al enviar se abrirá WhatsApp con tu pedido listo. Ahí te confirmamos el costo total; el pago se hace al recibir.</p>
+    <p class="err" id="pedErr" role="alert"></p>
+    <div class="acc"><button type="button" class="pri" id="bEnviar">Enviar pedido por WhatsApp</button><button type="button" class="sec" id="bSeguir">Seguir eligiendo</button></div>
+  </div>
+  <div id="vOk" hidden>
+    <h2>¡Pedido listo! 🐾</h2>
+    <p>Tu folio es <b id="folioOk"></b>. Revisa WhatsApp y toca <b>Enviar</b> para que lleguemos a tu pedido.</p>
+    <div class="acc"><a class="sec" id="waOtra" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a><button type="button" class="sec" id="bCerrarOk">Cerrar</button></div>
+  </div>
+</dialog>
 <script>
 /* Este archivo ya no se edita para cambiar el menú: todo viene de menu.json,
    que se modifica desde el panel (admin.html). */
@@ -122,17 +176,17 @@ function tarjeta(i){
   const foto = i.img
     ? `<img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(i.e||"🍽️")}'))">`
     : esc(i.e || "🍽️");
-  return `<article class="item ${i.agotado?"agotado":""}">
-    <div class="ph">${foto}${i.agotado?`<span class="sello">Agotado</span>`:""}${i.nuevo?`<span class="nuevo">Novedad</span>`:""}</div>
-    <h3 class="etq">${esc(i.n)}</h3>${i.d?`<p>${esc(i.d)}</p>`:""}${i.p!=null?`<span class="precio">$${esc(i.p)}</span>`:""}</article>`;
+  return `<article class="item ${i.agotado?"agotado":""} ${selCls(i)}" data-pid="${esc(i.id)}">
+    <div class="ph">${foto}${i.agotado?`<span class="sello">Agotado</span>`:""}${i.nuevo?`<span class="nuevo">Novedad</span>`:""}${chk(i)}</div>
+    <h3 class="etq">${esc(i.n)}</h3>${i.d?`<p>${esc(i.d)}</p>`:""}${i.p!=null?`<span class="precio">$${esc(i.p)}</span>`:""}${ctrl(i)}</article>`;
 }
 
 function seccion(titulo, items, extra=""){
   let html;
   if (COMPACTAS.includes(titulo)) {
     const con = items.filter(i => i.img), sin = items.filter(i => !i.img);
-    html = (con.length ? `<div class="tiles">${con.map(i => `<div class="tile ${i.agotado?"agotado":""}"><div class="ph2"><img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy" onerror="this.remove()"></div><b>${esc(i.n)}</b></div>`).join("")}</div>` : "")
-         + (sin.length ? `<div class="chips">${sin.map(i => `<span class="chip ${i.agotado?"agotado":""}">${esc(i.n)}</span>`).join("")}</div>` : "");
+    html = (con.length ? `<div class="tiles">${con.map(i => `<div class="tile ${i.agotado?"agotado":""} ${selCls(i)}" data-pid="${esc(i.id)}">${chk(i)}<div class="ph2"><img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy" onerror="this.remove()"></div><b>${esc(i.n)}</b>${ctrl(i)}</div>`).join("")}</div>` : "")
+         + (sin.length ? `<div class="chips">${sin.map(i => `<span class="chip ${i.agotado?"agotado":""} ${selCls(i)}" data-pid="${esc(i.id)}">${qtyOf(i.id)?"✓ ":""}${esc(i.n)}${ctrl(i)}</span>`).join("")}</div>` : "");
   } else html = `<div class="grid">${items.map(tarjeta).join("")}</div>`;
   return `<section class="seccion ${extra}"><h2><span>${esc(titulo)}</span></h2>${html}</section>`;
 }
@@ -154,6 +208,7 @@ function pintar(){
   $("lista").innerHTML = lista.length ? out : `<div class="vacio">Todavía no hay productos para este día. Vuelve pronto.</div>`;
   $("dias").innerHTML = fechas.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i===sel}">${cap(DIAS[d.getDay()])} ${d.getDate()}${i===0?(esManana?" (mañana)":" (próximo)"):""}</button>`).join("");
   pintarHero(sel === 0 && esManana);
+  pintarBarra();
 }
 
 $("dias").addEventListener("click", e => {
@@ -239,13 +294,80 @@ function pintarHero(esManana) {
 }
 aplicarTema(PARAM_TEMA || temaAuto());
 
+
+/* ===== PEDIDOS POR WHATSAPP =====
+   El cliente marca productos, pone su nombre y dirección, y se abre WhatsApp con el pedido y un folio.
+   El pago es físico, al entregar. Nada se guarda en un servidor. */
+const CART = {};          // { "2026-11-20": { idProducto: piezas } }
+let WA_NUM = "", FOLIO = "";
+const fechaKey = () => iso(fechas[sel]);
+const qtyOf = id => (CART[fechaKey()] || {})[id] || 0;
+const selCls = i => qtyOf(i.id) ? "sel" : "";
+const chk = i => qtyOf(i.id) ? `<span class="palomita">✓</span>` : "";
+const ctrl = i => { const q = qtyOf(i.id); return (!q || i.agotado) ? "" : `<span class="cant"><button type="button" data-q="-1" aria-label="Quitar una pieza">−</button><span>${q}</span><button type="button" data-q="1" aria-label="Agregar una pieza">+</button></span>`; };
+function resumen() {
+  const c = CART[fechaKey()] || {}, r = { piezas: 0, lineas: [] };
+  (DATA ? DATA.productos : []).forEach(p => { const q = c[p.id]; if (!q) return; r.piezas += q; r.lineas.push({ p, q }); });
+  return r;
+}
+function pintarBarra() {
+  const r = resumen(), b = $("barra");
+  b.hidden = !r.piezas; document.body.classList.toggle("conBarra", !!r.piezas);
+  $("barraTxt").textContent = `🛒 ${r.piezas} pieza${r.piezas === 1 ? "" : "s"}`;
+}
+function refrescar() { const y = scrollY; pintar(); scrollTo(0, y); }
+
+$("lista").addEventListener("click", e => {
+  const el = e.target.closest("[data-pid]"); if (!el) return;
+  const id = el.dataset.pid, p = DATA.productos.find(x => x.id === id); if (!p || p.agotado) return;
+  const c = CART[fechaKey()] ||= {}, btn = e.target.closest("[data-q]");
+  if (btn) { c[id] = Math.min(99, (c[id] || 0) + (+btn.dataset.q)); if (c[id] <= 0) delete c[id]; }
+  else if (e.target.closest(".cant")) return;
+  else if (c[id]) delete c[id]; else c[id] = 1;
+  refrescar();
+});
+
+function abrirPedido() {
+  const r = resumen(); if (!r.piezas) return;
+  const n = new Date();
+  FOLIO = "M-" + String(n.getDate()).padStart(2, "0") + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(Date.now() % 10000).padStart(4, "0");
+  $("folio").textContent = FOLIO;
+  $("pedFecha").textContent = "Para " + fechas[sel].toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
+  $("pedLista").innerHTML = r.lineas.map(l => `<li><span>${esc(l.p.n)}</span><b>${l.q}</b></li>`).join("");
+  $("pedTotal").textContent = `Total de piezas: ${r.piezas}`;
+  try { const g = JSON.parse(localStorage.getItem("mochisCliente") || "{}"); if (!$("cNombre").value) $("cNombre").value = g.n || ""; if (!$("cDir").value) $("cDir").value = g.d || ""; } catch (e) {}
+  $("pedErr").textContent = ""; $("vForm").hidden = false; $("vOk").hidden = true;
+  $("dPed").showModal();
+}
+function armarMensaje(nombre, dir) {
+  const r = resumen();
+  let m = `🐾 *Pedido Mochis*\nFolio: *${FOLIO}*\n📅 Para: ${fechas[sel].toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" })}\n👤 Nombre: ${nombre}\n📍 Dependencia/dirección: ${dir}\n\n`;
+  r.lineas.forEach(l => { m += `• ${l.q} × ${l.p.n}\n`; });
+  return m + `\n*Total de piezas: ${r.piezas}*`;
+}
+$("bVer").onclick = abrirPedido;
+$("bSeguir").onclick = () => $("dPed").close();
+$("bCerrarOk").onclick = () => $("dPed").close();
+$("bEnviar").onclick = () => {
+  const nombre = $("cNombre").value.trim(), dir = $("cDir").value.trim();
+  if (!nombre || !dir) { $("pedErr").textContent = "Escribe tu nombre y tu dependencia o dirección."; return; }
+  if (!WA_NUM) { $("pedErr").textContent = "No hay número de WhatsApp configurado. Llámanos por teléfono."; return; }
+  try { localStorage.setItem("mochisCliente", JSON.stringify({ n: nombre, d: dir })); } catch (e) {}
+  const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(armarMensaje(nombre, dir))}`;
+  delete CART[fechaKey()];
+  $("folioOk").textContent = FOLIO; $("waOtra").href = url; $("vForm").hidden = true; $("vOk").hidden = false;
+  refrescar();
+  window.open(url, "_blank", "noopener");
+};
+
 fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   DATA = j; const c = j.config || {};
+  WA_NUM = c.whatsapp ? String(c.whatsapp).replace(/\D/g, "") : (c.telefonos && c.telefonos[0] ? "52" + c.telefonos[0].replace(/\D/g, "") : "");
   if (!PARAM_TEMA && c.tema && TEMAS[c.tema]) aplicarTema(c.tema);
   $("lema").textContent = c.lema || "";
   $("pie").textContent = c.pie || "";
-  $("tels").innerHTML = (c.telefonos || []).map(t => `<a href="tel:+52${t.replace(/\D/g,"")}">📞 ${esc(t)}</a>`).join("")
-    + (c.whatsapp ? `<a class="wa" href="https://wa.me/${esc(c.whatsapp)}">Pedir por WhatsApp</a>` : "");
+  $("tels").innerHTML = (c.telefonos || []).map(t => { const d = t.replace(/\D/g, "");
+    return `<div class="tel"><a href="tel:+52${d}">📞 ${esc(t)}</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/52${d}?text=${encodeURIComponent("Hola, quisiera hacer un pedido mayor o personalizado.")}">💬 WhatsApp</a></div>`; }).join("");
   fechas = proximosDias(); pintar();
 }).catch(() => { $("lista").innerHTML = `<div class="vacio">No pude cargar el menú. Revisa tu conexión e intenta de nuevo.</div>`; });
 </script>
