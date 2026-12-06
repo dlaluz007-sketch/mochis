@@ -113,6 +113,13 @@ body.conBarra{padding-bottom:84px}
 @keyframes escribe{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(1.5px,1px) rotate(-3deg)}40%{transform:translate(-1px,2px) rotate(2deg)}60%{transform:translate(2px,1.5px) rotate(-4deg)}80%{transform:translate(-.5px,.5px) rotate(1.5deg)}}
 @keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
 @media (prefers-reduced-motion:reduce){.aslan .base,.aslan .mano{animation:none}}
+.logo.libre{width:min(300px,82%);border-radius:24px}
+.logo.libre img{border-radius:18px}
+.gatos{display:flex;justify-content:center;align-items:flex-end;gap:.3rem;margin:1.8rem 0 -.7rem;position:relative;z-index:2;pointer-events:none}
+.gatos[hidden]{display:none}
+.gatos img{width:32%;max-width:210px;height:auto;display:block}
+.pedido{position:relative;z-index:1}
+.gatos + .pedido{margin-top:0;padding-top:1.9rem}
 </style>
 </head>
 <body>
@@ -132,6 +139,7 @@ body.conBarra{padding-bottom:84px}
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
   <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
   <div id="lista" aria-live="polite"></div>
+  <div class="gatos" id="gatos" hidden></div>
   <section class="pedido">
     <p class="cursi">¿Se te antojó?</p>
     <h2>¡Pídelo en Mochis!</h2>
@@ -235,6 +243,8 @@ $("dias").addEventListener("click", e => {
 const BASE = {pink:"#d6457f", orange:"#c8641a", soft:"#f7c6d1", ging:"#eea9b8", cream:"#fbf0dc"};
 const TEMAS = {
   navidad:{v:{pink:"#c0392b",orange:"#2f7d4f",soft:"#f9d5cf",ging:"#e07a73"},dec:["❄️","⭐","🎄","❄️","🎁"],cae:true,banderas:["#c0392b","#2f7d4f","#fff6e8","#c0392b","#2f7d4f"],hero:"temas/navidad.jpg",heroManana:true,
+    logo:"temas/navidad/navidad-logo-principal.jpg",guirnaldaImg:"temas/navidad/guirnalda.png",
+    gatos:[{n:"Aslan",f:["temas/navidad/Aslan-navidad-1.png","temas/navidad/Aslan-navidad-2.png","temas/navidad/Aslan-navidad-3.png"]},{n:"Mochi",f:["temas/navidad/Mochi-navidad-1.png","temas/navidad/Mochi-navidad-2.png","temas/navidad/Mochi-navidad-3.png"]},{n:"Chencho",f:["temas/navidad/chencho-navidad-1.png","temas/navidad/chencho-navidad-2.png","temas/navidad/chencho-navidad-3.png"]}],
     frases:["Felices fiestas de parte de Aslan, Mochi y Chencho 🎄","Dulce Navidad y panecillos calientitos ☕","Para la cena, el postre y el antojo: ¡pide con tiempo! 🎁"]},
   reyes:{v:{pink:"#8a4fb8",orange:"#a86b00",soft:"#eadcf5",ging:"#cdb4e6"},dec:["⭐","👑","✨","🎁"],banderas:["#8a4fb8","#e0a82e","#2e6fb5"],hero:"temas/reyes.jpg",
     frases:["¡Feliz año nuevo! Que venga lleno de cosas ricas ✨","Día de Reyes: ¿ya partiste tu rosca? 👑","Los Reyes Magos también aprueban nuestros panecillos ⭐"]},
@@ -266,6 +276,20 @@ const PARAM_TEMA = new URLSearchParams(location.search).get("tema");
 let TEMA = null;
 
 function guirnalda(t) {
+  guirnaldaSVG(t);
+  if (t.guirnaldaImg) cargarGuirnalda(t.guirnaldaImg);
+}
+function cargarGuirnalda(url) {
+  const im = new Image();
+  im.onload = () => {
+    const g = $("guirnalda"), asp = im.naturalWidth / im.naturalHeight;
+    g.style.backgroundImage = `url("${url}")`; g.style.display = "block";
+    if (asp >= 5) { g.style.backgroundRepeat = "no-repeat"; g.style.backgroundSize = "100% 100%"; g.style.aspectRatio = String(asp); g.style.height = "auto"; g.style.maxHeight = "130px"; }
+    else { g.style.backgroundRepeat = "repeat-x"; g.style.backgroundSize = "auto 64px"; g.style.height = "64px"; g.style.aspectRatio = ""; g.style.maxHeight = ""; }
+  };
+  im.src = url;   // si no carga, se queda la guirnalda de banderines
+}
+function guirnaldaSVG(t) {
   const g = $("guirnalda"), cs = t.banderas;
   if (!cs) { g.style.display = "none"; return; }
   const w = 44, W = w * cs.length;
@@ -274,7 +298,7 @@ function guirnalda(t) {
     s += t.tipo === "picado"
       ? `<path d='M${x} 4h36v34l-4.5 5-4.5-5-4.5 5-4.5-5-4.5 5-4.5-5-4.5 5-4.5-5z' fill='${c}'/><circle cx='${x+18}' cy='16' r='5' fill='#fff6e8' fill-opacity='.8'/><path d='M${x+18} 26l5 5-5 5-5-5z' fill='#fff6e8' fill-opacity='.8'/>`
       : `<path d='M${x} 4h36l-18 38z' fill='${c}' stroke='#5a2e22' stroke-opacity='.25'/>`; });
-  g.style.display = "block"; g.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(s + "</svg>")}")`;
+  g.style.height = ""; g.style.aspectRatio = ""; g.style.maxHeight = ""; g.style.backgroundSize = ""; g.style.backgroundRepeat = ""; g.style.display = "block"; g.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(s + "</svg>")}")`;
 }
 function decorar(t) {
   const c = $("deco"); c.innerHTML = "";
@@ -288,10 +312,27 @@ function decorar(t) {
     c.appendChild(s);
   }
 }
+function pintarLogo(t) {
+  const box = $("logoBox"), li = box.querySelector("img");
+  li.onerror = null;
+  if (t.logo) { box.classList.add("libre"); li.onerror = () => { li.onerror = null; box.classList.remove("libre"); li.src = "logo-circulo.png"; }; li.src = t.logo; }
+  else { box.classList.remove("libre"); li.src = "logo-circulo.png"; }
+}
+function pintarGatos(t) {
+  const c = $("gatos"); c.innerHTML = "";
+  if (!t.gatos) { c.hidden = true; return; }
+  const dia = Math.floor(Date.now() / 864e5);   // cada día cambia la pose de cada gatito
+  t.gatos.forEach((g, i) => {
+    const im = document.createElement("img");
+    im.alt = g.n + " con atuendo de temporada"; im.loading = "lazy"; im.onerror = () => im.remove(); im.src = g.f[(dia + i) % g.f.length];
+    c.appendChild(im);
+  });
+  c.hidden = false;
+}
 function aplicarTema(clave) {
   const t = TEMAS[clave] || TEMAS[temaAuto()] || TEMAS.navidad; TEMA = t;
   Object.entries({ ...BASE, ...t.v }).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
-  guirnalda(t); decorar(t);
+  guirnalda(t); decorar(t); pintarLogo(t); pintarGatos(t);
   const fr = t.frases, f = $("frase");
   f.hidden = !fr; if (fr) f.textContent = fr[Math.floor(Date.now() / 864e5) % fr.length];
 }
