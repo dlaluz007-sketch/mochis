@@ -64,6 +64,7 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
   <div class="acciones">
     <button class="big" id="bManual">🗓️ Agregar menú manual</button>
     <button class="big alt" id="bNuevo">➕ Agregar producto nuevo</button>
+    <button class="big" id="bHist" style="background:#7b4636;border-color:#7b4636">📖 Historia y redes</button>
   </div>
 
   <section id="vMenu" hidden>
@@ -80,6 +81,24 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
       <div class="card"><h2>Mis productos</h2><p class="muted">Arrástralos al menú del día, o tócalos para agregarlos o quitarlos. ✎ para editar.</p><div class="cat" id="cat"></div></div>
     </div>
     <div class="acciones"><button class="big alt" id="bGuardaMenu">💾 Guardar y publicar este menú</button></div>
+  </section>
+  <section id="vHist" hidden>
+    <div class="card">
+      <h2>📖 Página «Historia de Mochis»</h2>
+      <label for="hTit">Título de la página</label><input id="hTit" maxlength="80">
+      <label for="hHist">Nuestra historia: cómo y por qué surgió Mochis</label><textarea id="hHist" rows="8"></textarea>
+      <p class="muted">Deja una línea en blanco para separar párrafos.</p>
+      <label for="hMis">Misión</label><textarea id="hMis" rows="3"></textarea>
+      <label for="hVis">Visión</label><textarea id="hVis" rows="3"></textarea>
+      <h2 style="margin-top:1.1rem">Redes de los michis (enlace completo, con https://)</h2>
+      <label for="hFb">Facebook</label><input id="hFb" placeholder="https://www.facebook.com/...">
+      <label for="hIg">Instagram</label><input id="hIg" placeholder="https://www.instagram.com/...">
+      <label for="hTk">TikTok</label><input id="hTk" placeholder="https://www.tiktok.com/@...">
+      <h2 style="margin-top:1.1rem">💌 Buzón de sugerencias (opcional)</h2>
+      <p class="muted">Si lo dejas vacío, las sugerencias te llegan por WhatsApp. Si pegas aquí el enlace de un formulario de correo (por ejemplo, de Formspree), te llegarán a tu correo.</p>
+      <label for="hForm">Enlace del formulario</label><input id="hForm" placeholder="https://formspree.io/f/...">
+      <div class="row" style="margin-top:.9rem"><button class="pri" id="bGuardaHist">💾 Guardar y publicar</button></div>
+    </div>
   </section>
   <p class="muted" id="ayuda">Pulsa <b>Agregar menú manual</b> para elegir qué se vende un día, o <b>Agregar producto nuevo</b> para crear uno.</p>
 </main>
@@ -252,6 +271,23 @@ $("bBorrar").onclick = async () => {
   D.productos = D.productos.filter(x => x.id !== editId);
   Object.keys(D.programacion).forEach(k => D.programacion[k] = D.programacion[k].filter(i => i !== editId));
   $("dProd").close(); setDirty(true); pintarTodo(); await publicar();
+};
+
+/* ---------- Historia y redes ---------- */
+function pintarHist() {
+  if (!D) return; const h = D.historia || {}, r = h.redes || {};
+  $("hTit").value = h.titulo || ""; $("hHist").value = h.historia || ""; $("hMis").value = h.mision || ""; $("hVis").value = h.vision || "";
+  $("hFb").value = r.facebook || ""; $("hIg").value = r.instagram || ""; $("hTk").value = r.tiktok || ""; $("hForm").value = (D.config || {}).formularioUrl || "";
+}
+$("bHist").onclick = () => { if (!D) return msg("Primero conecta con GitHub.", true); $("vHist").hidden = !$("vHist").hidden; if (!$("vHist").hidden) { pintarHist(); $("vHist").scrollIntoView({ behavior: "smooth" }); } };
+$("bGuardaHist").onclick = async () => {
+  if (!D) return msg("Primero conecta con GitHub.", true);
+  const ok = u => !u || /^https?:\/\//i.test(u);
+  const r = { facebook: $("hFb").value.trim(), instagram: $("hIg").value.trim(), tiktok: $("hTk").value.trim() };
+  if (!Object.values(r).every(ok) || !/^$|^https:\/\//i.test($("hForm").value.trim())) return msg("Los enlaces deben empezar con https://", true);
+  D.historia = { titulo: $("hTit").value.trim(), historia: $("hHist").value.trim(), mision: $("hMis").value.trim(), vision: $("hVis").value.trim(), redes: r };
+  D.config ||= {}; const f = $("hForm").value.trim(); if (f) D.config.formularioUrl = f; else delete D.config.formularioUrl;
+  setDirty(true); await publicar();
 };
 
 /* ---------- Conexión ---------- */
