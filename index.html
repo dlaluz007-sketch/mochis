@@ -120,6 +120,14 @@ body.conBarra{padding-bottom:84px}
 .gatos img{width:32%;max-width:210px;height:auto;display:block}
 .pedido{position:relative;z-index:1}
 .gatos + .pedido{margin-top:0;padding-top:1.9rem}
+.histlink{display:inline-block;margin-top:.6rem;color:var(--brown);font-weight:700;text-decoration:none;border:2px dashed var(--line);border-radius:99px;padding:.15rem .9rem;background:rgba(255,249,239,.8)}
+.buzon .sub{margin:.2rem 0 .4rem;color:var(--muted)}
+.buzon label{display:block;font-weight:700;font-size:.9rem;margin:.6rem 0 .15rem}
+.buzon input,.buzon select,.buzon textarea{width:100%;padding:.55rem .7rem;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--brown)}
+.buzon .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.buzon button{margin-top:.8rem;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:.6rem 1.4rem;font:800 1.05rem "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.buzon button:disabled{opacity:.6}
+.serr{color:#b3261e;font-weight:700;margin:.5rem 0 0;min-height:1.2em}.sok{color:#2f7d4f;font-weight:700;margin:.5rem 0 0}
 </style>
 </head>
 <body>
@@ -134,11 +142,25 @@ body.conBarra{padding-bottom:84px}
     <div class="logo" id="logoBox"><img src="logo-circulo.png" alt="Mochis, café para todo el día. Aprobado por Aslan"></div>
     <p class="lema" id="lema"></p>
     <p class="frase" id="frase" hidden></p>
-    <span class="hoy" id="hoy"></span>
+    <span class="hoy" id="hoy"></span><br>
+    <a class="histlink" href="historia.html">📖 Conoce la historia de Mochis</a>
   </header>
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
   <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
   <div id="lista" aria-live="polite"></div>
+  <section class="seccion buzon" id="buzon">
+    <h2><span>Buzón de sugerencias</span></h2>
+    <p class="sub">¿Te gustaría que agreguemos un producto o que cambiemos algo? Cuéntanos 🐾</p>
+    <label for="sTipo">¿Qué quieres sugerir?</label>
+    <select id="sTipo"><option>Quiero que agreguen un producto</option><option>Sugiero cambiar o mejorar un producto</option><option>Otra sugerencia</option></select>
+    <label for="sNombre">Nombre completo</label><input id="sNombre" maxlength="80" autocomplete="name">
+    <label for="sCorreo">Correo electrónico</label><input id="sCorreo" type="email" maxlength="80" autocomplete="email">
+    <label for="sDir">Dependencia o dirección</label><input id="sDir" maxlength="120" autocomplete="street-address">
+    <label for="sTexto">Tu sugerencia</label><textarea id="sTexto" rows="4" maxlength="500" placeholder="Ej.: Me encantaría un pan de elote, o que las donas vengan rellenas…"></textarea>
+    <input id="sWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="serr" id="sErr" role="alert"></p><p class="sok" id="sOk" role="status" hidden></p>
+    <button type="button" id="bSug">Enviar sugerencia</button>
+  </section>
   <div class="gatos" id="gatos" hidden></div>
   <section class="pedido">
     <p class="cursi">¿Se te antojó?</p>
@@ -409,6 +431,46 @@ $("bEnviar").onclick = () => {
   $("folioOk").textContent = FOLIO; $("waOtra").href = url; $("vForm").hidden = true; $("vOk").hidden = false;
   refrescar();
   window.open(url, "_blank", "noopener");
+};
+
+
+/* ===== BUZÓN DE SUGERENCIAS =====
+   Llega por WhatsApp al número de pedidos, o por correo si en el panel pegas el enlace de un formulario (config.formularioUrl).
+   El filtro de groserías es una ayuda en el navegador; en el panel puedes sumar más palabras en config.palabrasExtra. */
+const MALAS = ["puta","puto","putas","putos","putita","putito","pendejo","pendeja","pendejos","pendejas","pendejada","cabron","cabrona","cabrones","chingar","chingada","chingado","chingate","chingatumadre","chinga","chingas","chingon","chingona","verga","vergas","mierda","mierdas","joder","jodete","jodido","culero","culera","culeros","culo","culos","marica","maricon","joto","puneta","hijueputa","hdp","ptm","ctm","csm","cagada","cagar","idiota","idiotas","estupido","estupida","imbecil","zorra","pinche","pinches","fuck","shit","bitch","asshole"];
+const quita = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[@4]/g, "a").replace(/3/g, "e").replace(/[1!|]/g, "i").replace(/0/g, "o").replace(/[5$]/g, "s").replace(/7/g, "t");
+const colapsa = s => s.replace(/(.)\1+/g, "$1");
+function tieneGroserias(...textos) {
+  const lista = new Set(MALAS.concat((DATA && DATA.config && DATA.config.palabrasExtra) || []).map(w => colapsa(quita(w).replace(/[^a-z]/g, ""))));
+  for (const t of textos) {
+    const base = quita(t);
+    if (base.split(/[^a-z]+/).filter(Boolean).some(w => lista.has(colapsa(w)))) return true;
+    let corrida = "";   // letras separadas: p u t a, p.u.t.a
+    for (const w of base.split(/[\s.\-_*,]+/)) { if (w.length === 1 && /[a-z]/.test(w)) corrida += w; else { if (corrida.length >= 3 && lista.has(colapsa(corrida))) return true; corrida = ""; } }
+    if (corrida.length >= 3 && lista.has(colapsa(corrida))) return true;
+  }
+  return false;
+}
+function mensajeSug(d) { return `💌 *Sugerencia Mochis*\nTipo: ${d.tipo}\n👤 Nombre: ${d.name}\n✉️ Correo: ${d.email}\n📍 Dependencia/dirección: ${d.direccion}\n\n${d.sugerencia}`; }
+$("bSug").onclick = async () => {
+  const err = t => { $("sErr").textContent = t; $("sOk").hidden = true; };
+  const d = { _subject: "Sugerencia Mochis", tipo: $("sTipo").value, name: $("sNombre").value.trim(), email: $("sCorreo").value.trim(), direccion: $("sDir").value.trim(), sugerencia: $("sTexto").value.trim() };
+  if ($("sWeb").value) { $("sErr").textContent = ""; $("sOk").textContent = "¡Gracias por tu sugerencia! 🐾"; $("sOk").hidden = false; return; }   // trampa para robots
+  if (d.name.split(/\s+/).filter(w => w.length > 1).length < 2) return err("Escribe tu nombre completo (nombre y apellido).");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return err("Escribe un correo electrónico válido.");
+  if (d.direccion.length < 3) return err("Escribe tu dependencia o dirección.");
+  if (d.sugerencia.length < 10) return err("Cuéntanos un poco más tu sugerencia (mínimo 10 letras).");
+  if (tieneGroserias(d.name, d.direccion, d.sugerencia)) return err("Tu mensaje tiene palabras que no podemos recibir. Por favor, escríbelo con respeto 🐾");
+  try { const ult = +localStorage.getItem("mochisSug") || 0; if (Date.now() - ult < 60000) return err("Ya enviaste una sugerencia hace un momento. Espera un minuto 🐾"); } catch (e) {}
+  $("sErr").textContent = ""; $("bSug").disabled = true;
+  const url = DATA && DATA.config && DATA.config.formularioUrl; let enviado = false;
+  if (url && /^https:\/\//i.test(url)) { try { enviado = (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })).ok; } catch (e) {} }
+  if (!enviado && WA_NUM) { window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(mensajeSug(d))}`, "_blank", "noopener"); enviado = true; }
+  $("bSug").disabled = false;
+  if (!enviado) return err("No pudimos enviar tu sugerencia. Inténtalo más tarde o escríbenos por WhatsApp.");
+  try { localStorage.setItem("mochisSug", String(Date.now())); } catch (e) {}
+  ["sNombre","sCorreo","sDir","sTexto"].forEach(i => $(i).value = "");
+  $("sOk").textContent = "¡Gracias por tu sugerencia! La leeremos con mucho cariño 🐾"; $("sOk").hidden = false;
 };
 
 fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historia de Mochis</title>
+<link rel="icon" href="logo-circulo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf0dc;--card:#fff9ef;--brown:#5a2e22;--pink:#d6457f;--line:#dba48f;--muted:#7a5d50}
+*{box-sizing:border-box}
+body{margin:0;color:var(--brown);font:500 17px/1.65 Quicksand,system-ui,sans-serif;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M32 46C8 28 17 8 32 21 47 8 56 28 32 46Z' fill='%23d6457f' opacity='.12'/%3E%3Cg fill='%235a2e22' opacity='.09'%3E%3Cellipse cx='108' cy='104' rx='10' ry='8'/%3E%3Ccircle cx='95' cy='91' r='4'/%3E%3Ccircle cx='105' cy='85' r='4'/%3E%3Ccircle cx='116' cy='85' r='4'/%3E%3Ccircle cx='125' cy='92' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.gingham{height:26px;background:conic-gradient(#eea9b8 25%,#fff4e4 0 50%,#eea9b8 0 75%,#fff4e4 0) 0 0/26px 26px;box-shadow:0 3px 0 rgba(90,46,34,.12)}
+.wrap{max-width:720px;margin:auto;padding:0 1.1rem 2rem}
+.volver{display:inline-block;margin:1rem 0 0;color:var(--brown);font-weight:700;text-decoration:none;border:2px dashed var(--line);border-radius:99px;padding:.2rem .9rem;background:var(--card)}
+header{text-align:center;padding:.8rem 0 .4rem}
+.logo{width:130px;border-radius:50%;background:#fff;padding:5px;box-shadow:0 8px 22px rgba(90,46,34,.22);outline:2px dashed var(--pink);outline-offset:6px}
+h1{font:800 clamp(2rem,8vw,2.8rem)/1.1 "Baloo 2",sans-serif;margin:1.1rem 0 0}
+.card{position:relative;margin:2.2rem 0 0;padding:2rem 1.2rem 1.1rem;border:2px dashed var(--line);border-radius:28px;background:rgba(255,249,239,.8)}
+.card[hidden]{display:none}
+.card h2{position:absolute;top:-1.2rem;left:50%;transform:translateX(-50%) rotate(-1.5deg);margin:0;white-space:nowrap;font:800 1.45rem/1 "Baloo 2",sans-serif;color:#fff;background:var(--brown);padding:.4rem 1.5rem .3rem;border-radius:8px 26px 10px 24px/20px 8px 22px 10px;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+.card p{margin:.2rem 0 .9rem;white-space:pre-line}
+.redes{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:.8rem}
+.redes a{color:#fff;text-decoration:none;font:800 1.1rem "Baloo 2",sans-serif;padding:.5rem 1.4rem;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.redes .fb{background:#1877f2}.redes .ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.redes .tk{background:#111}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.centro{text-align:center}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:1rem 1rem 1.4rem}
+</style>
+</head>
+<body>
+<div class="gingham"></div>
+<main class="wrap">
+  <a class="volver" href="index.html">← Volver al menú</a>
+  <header><img class="logo" src="logo-circulo.png" alt="Mochis, café para todo el día"><h1 id="tit">Nuestra historia</h1></header>
+  <section class="card" id="sHist"><h2>Cómo nació Mochis</h2><div id="hist"></div></section>
+  <section class="card" id="sMis" hidden><h2>Misión</h2><div id="mis"></div></section>
+  <section class="card" id="sVis" hidden><h2>Visión</h2><div id="vis"></div></section>
+  <section class="card centro" id="sRedes" hidden><h2>Conoce más de los michis</h2><p>Mira videos y fotos de Aslan, Mochi y Chencho en nuestras redes:</p><div class="redes" id="redes"></div></section>
+</main>
+<footer>Aprobado por Aslan 🐾</footer>
+<div class="gingham"></div>
+<script>
+const $ = id => document.getElementById(id);
+function parrafos(id, texto) {
+  const el = $(id); el.innerHTML = "";
+  String(texto || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).forEach(t => { const p = document.createElement("p"); p.textContent = t; el.appendChild(p); });
+  return el.children.length > 0;
+}
+const urlOk = u => /^https?:\/\//i.test(String(u || "").trim());
+fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  const h = j.historia || {};
+  $("tit").textContent = h.titulo || "Nuestra historia"; document.title = (h.titulo || "Nuestra historia") + " · Mochis";
+  $("sHist").hidden = !parrafos("hist", h.historia);
+  $("sMis").hidden = !parrafos("mis", h.mision);
+  $("sVis").hidden = !parrafos("vis", h.vision);
+  const r = h.redes || {}, caja = $("redes");
+  [["facebook","Facebook","fb"],["instagram","Instagram","ig"],["tiktok","TikTok","tk"]].forEach(([k, nombre, cls]) => {
+    if (!urlOk(r[k])) return;
+    const a = document.createElement("a"); a.href = r[k].trim(); a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = cls; a.textContent = nombre; caja.appendChild(a);
+  });
+  $("sRedes").hidden = !caja.children.length;
+}).catch(() => { $("hist").innerHTML = "<p>No pude cargar la página. Intenta de nuevo en un momento.</p>"; });
+</script>
+</body>
+</html>

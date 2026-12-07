@@ -208,15 +208,16 @@
    "siempre": true
   }
  ],
- "programacion": {
-  "2026-11-30": [
-   "torta-de-pastor",
-   "torta-arabe",
-   "pambazo",
-   "mochi-sandwich",
-   "sandwich-chenchito",
-   "ensalada-rusa",
-   "ensalada-aslancito"
-  ]
+ "programacion": {},
+ "historia": {
+  "titulo": "Nuestra historia",
+  "historia": "Mochis nació del cariño por el buen café, los panecillos recién hechos y, por supuesto, de tres michis: Aslan, Mochi y Chencho.\n\nEste es un texto de ejemplo. Entra al panel de administración, a «Historia y redes», y cuenta aquí cómo empezó todo, por qué surgió Mochis y de dónde viene su nombre.",
+  "mision": "Endulzar el día de quien nos visita con panecillos, gelatinas y antojos hechos con cariño, con atención cercana y de calidad.",
+  "vision": "Ser el lugar favorito de nuestra comunidad para disfrutar un café y un antojo, creciendo siempre de la mano de nuestros clientes y de nuestros michis.",
+  "redes": {
+   "facebook": "https://www.facebook.com/profile.php?id=61594011641363",
+   "instagram": "",
+   "tiktok": "https://www.tiktok.com/@salvadordelaluz4"
+  }
  }
 }
