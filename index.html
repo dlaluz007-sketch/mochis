@@ -128,6 +128,14 @@ body.conBarra{padding-bottom:84px}
 .buzon button{margin-top:.8rem;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:.6rem 1.4rem;font:800 1.05rem "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .buzon button:disabled{opacity:.6}
 .serr{color:#b3261e;font-weight:700;margin:.5rem 0 0;min-height:1.2em}.sok{color:#2f7d4f;font-weight:700;margin:.5rem 0 0}
+.buzonBtn{text-align:center;margin:1.8rem 0 0;position:relative;z-index:2}
+.buzonBtn button{background:var(--brown);color:#fff;border:0;border-radius:99px;padding:.7rem 1.7rem;font:800 1.15rem "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.buzonBtn button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.buzonBtn p{margin:.5rem 0 0;color:var(--muted);font-size:.9rem}
+dialog.buzon{border:3px solid var(--brown);border-radius:22px;max-width:480px;width:94%;max-height:92vh;overflow:auto;background:var(--card);color:var(--brown);padding:1.1rem}
+dialog.buzon::backdrop{background:rgba(90,46,34,.55)}
+dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
+.buzon button.sec{background:transparent;color:var(--brown);border:2px solid var(--brown);box-shadow:none;margin-left:.5rem}
 </style>
 </head>
 <body>
@@ -148,8 +156,12 @@ body.conBarra{padding-bottom:84px}
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
   <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
   <div id="lista" aria-live="polite"></div>
-  <section class="seccion buzon" id="buzon">
-    <h2><span>Buzón de sugerencias</span></h2>
+  <div class="buzonBtn">
+    <button type="button" id="bAbrirSug">💌 Buzón de sugerencias</button>
+    <p>¿Quieres que agreguemos o cambiemos algo?</p>
+  </div>
+  <dialog id="dSug" class="buzon" aria-labelledby="sugTit">
+    <h2 id="sugTit">💌 Buzón de sugerencias</h2>
     <p class="sub">¿Te gustaría que agreguemos un producto o que cambiemos algo? Cuéntanos 🐾</p>
     <label for="sTipo">¿Qué quieres sugerir?</label>
     <select id="sTipo"><option>Quiero que agreguen un producto</option><option>Sugiero cambiar o mejorar un producto</option><option>Otra sugerencia</option></select>
@@ -159,8 +171,8 @@ body.conBarra{padding-bottom:84px}
     <label for="sTexto">Tu sugerencia</label><textarea id="sTexto" rows="4" maxlength="500" placeholder="Ej.: Me encantaría un pan de elote, o que las donas vengan rellenas…"></textarea>
     <input id="sWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="serr" id="sErr" role="alert"></p><p class="sok" id="sOk" role="status" hidden></p>
-    <button type="button" id="bSug">Enviar sugerencia</button>
-  </section>
+    <button type="button" id="bSug">Enviar sugerencia</button><button type="button" id="bSugCerrar" class="sec">Cerrar</button>
+  </dialog>
   <div class="gatos" id="gatos" hidden></div>
   <section class="pedido">
     <p class="cursi">¿Se te antojó?</p>
@@ -452,6 +464,8 @@ function tieneGroserias(...textos) {
   return false;
 }
 function mensajeSug(d) { return `💌 *Sugerencia Mochis*\nTipo: ${d.tipo}\n👤 Nombre: ${d.name}\n✉️ Correo: ${d.email}\n📍 Dependencia/dirección: ${d.direccion}\n\n${d.sugerencia}`; }
+$("bAbrirSug").onclick = () => { $("sErr").textContent = ""; $("sOk").hidden = true; $("dSug").showModal(); };
+$("bSugCerrar").onclick = () => $("dSug").close();
 $("bSug").onclick = async () => {
   const err = t => { $("sErr").textContent = t; $("sOk").hidden = true; };
   const d = { _subject: "Sugerencia Mochis", tipo: $("sTipo").value, name: $("sNombre").value.trim(), email: $("sCorreo").value.trim(), direccion: $("sDir").value.trim(), sugerencia: $("sTexto").value.trim() };
