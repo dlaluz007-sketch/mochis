@@ -208,7 +208,16 @@
    "siempre": true
   }
  ],
- "programacion": {},
+ "programacion": {
+  "2026-12-08": [
+   "budin",
+   "panque-de-naranja",
+   "rompope",
+   "fresa",
+   "mazapan",
+   "chocolate"
+  ]
+ },
  "historia": {
   "titulo": "Nuestra historia",
   "historia": "Mochis nació del cariño por el buen café, los panecillos recién hechos y, por supuesto, de tres michis: Aslan, Mochi y Chencho.\n\nEste es un texto de ejemplo. Entra al panel de administración, a «Historia y redes», y cuenta aquí cómo empezó todo, por qué surgió Mochis y de dónde viene su nombre.",
