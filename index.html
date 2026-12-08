@@ -120,7 +120,10 @@ body.conBarra{padding-bottom:84px}
 .gatos img{width:32%;max-width:210px;height:auto;display:block}
 .pedido{position:relative;z-index:1}
 .gatos + .pedido{margin-top:0;padding-top:1.9rem}
-.histlink{display:inline-block;margin-top:.6rem;color:var(--brown);font-weight:700;text-decoration:none;border:2px dashed var(--line);border-radius:99px;padding:.15rem .9rem;background:rgba(255,249,239,.8)}
+.histlink{display:inline-block;margin-top:.9rem;color:#fff;background:var(--brown);text-decoration:none;font:800 1.15rem/1.1 "Baloo 2",sans-serif;padding:.65rem 1.6rem .55rem;border-radius:8px 26px 10px 24px/20px 8px 22px 10px;transform:rotate(-1.5deg);box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .15s}
+.histlink:hover{transform:rotate(0) scale(1.03)}
+.histlink:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.histlink{transition:none}}
 .buzon .sub{margin:.2rem 0 .4rem;color:var(--muted)}
 .buzon label{display:block;font-weight:700;font-size:.9rem;margin:.6rem 0 .15rem}
 .buzon input,.buzon select,.buzon textarea{width:100%;padding:.55rem .7rem;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--brown)}
