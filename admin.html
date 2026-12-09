@@ -97,7 +97,7 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
         <div><label for="mDay">¿Para qué día es el mensaje?</label><select id="mDay"></select></div>
         <button id="mTraer" class="sm" type="button">↻ Traer el menú de ese día</button>
       </div>
-      <p class="muted">Los productos vienen del menú que programaste en «Agregar menú manual». Los nuevos que agregues aparecen solos abajo.</p>
+      <p class="muted">Empieza todo desmarcado: toca abajo los productos que quieras en el mensaje (los nuevos que agregues aparecen solos). Si prefieres, «Traer el menú de ese día» marca de una vez lo que programaste.</p>
     </div>
     <div class="card">
       <h2>Productos que van en el mensaje</h2>
@@ -349,7 +349,7 @@ $("bBorrar").onclick = async () => {
     pintarItems(); pintarChips(); build();
   }
   function pintarItems() {
-    const box = $("mItems"); box.innerHTML = items.length ? "" : '<p class="muted">Aún no hay productos. Toca los de abajo o pulsa «Traer el menú de ese día».</p>';
+    const box = $("mItems"); box.innerHTML = items.length ? "" : '<p class="muted">Aún no hay productos. Toca los de abajo para agregarlos.</p>';
     items.forEach((it, i) => {
       const d = document.createElement("div"); d.className = "mitem";
       const inp = document.createElement("input"); inp.type = "text"; inp.value = it.name; inp.placeholder = "Ej. budín"; inp.setAttribute("aria-label", "Producto " + (i + 1));
@@ -411,7 +411,7 @@ $("bBorrar").onclick = async () => {
 
   $("mAdd").onclick = () => { items.push({ name: "", g: "ms" }); pintarItems(); pintarChips(); build(); };
   $("mTraer").onclick = traer;
-  $("mDay").onchange = traer;
+  $("mDay").onchange = build;   // cambiar el día solo cambia cómo se escribe («mañana», «el lunes»), no la selección
   ["mGreet", "mTone", "mSpecial", "mOptout"].forEach(id => $(id).addEventListener("input", build));
   $("mAgain").onclick = () => { seed = Math.floor(Math.random() * 1e6); build(); };
   $("mCopy").onclick = async () => {
@@ -421,7 +421,8 @@ $("bBorrar").onclick = async () => {
   $("bMsg").onclick = () => {
     const v = $("vMsg"); v.hidden = !v.hidden; if (v.hidden) return;
     if (!D) msg("Primero conecta con GitHub.", true);
-    opcionesDia(); traer(); v.scrollIntoView({ behavior: "smooth" });
+    const prev = $("mDay").value; opcionesDia(); if ([...$("mDay").options].some(o => o.value === prev)) $("mDay").value = prev;
+    pintarChips(); build(); v.scrollIntoView({ behavior: "smooth" });   // empieza todo desmarcado
   };
   window.msgSync = pintarChips;   // cuando cambian los productos, los botones se actualizan solos
   const h = new Date().getHours(); $("mGreet").value = h < 12 ? "buenos días" : h < 19 ? "buenas tardes" : "buenas noches";
