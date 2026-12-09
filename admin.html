@@ -52,6 +52,13 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
 #msg.err{background:#b3261e}
 .muted{color:var(--muted);font-size:.85rem;margin:.3rem 0}
 #prev{max-width:150px;max-height:110px;border-radius:10px;margin-top:.4rem;display:none}
+.mitem{display:flex;gap:.4rem;align-items:center;margin-bottom:.5rem}
+.mitem input{flex:1;min-width:0}.mitem select{width:auto;flex:0 0 auto}
+.mitem button{padding:.25rem .6rem}
+.chips button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.burbuja{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:.9rem 1rem;white-space:pre-wrap;min-height:110px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -64,6 +71,7 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
   <div class="acciones">
     <button class="big" id="bManual">🗓️ Agregar menú manual</button>
     <button class="big alt" id="bNuevo">➕ Agregar producto nuevo</button>
+    <button class="big" id="bMsg" style="background:#c8641a;border-color:#c8641a">💬 Mensaje del día</button>
     <button class="big" id="bHist" style="background:#7b4636;border-color:#7b4636">📖 Historia y redes</button>
   </div>
 
@@ -81,6 +89,38 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
       <div class="card"><h2>Mis productos</h2><p class="muted">Arrástralos al menú del día, o tócalos para agregarlos o quitarlos. ✎ para editar.</p><div class="cat" id="cat"></div></div>
     </div>
     <div class="acciones"><button class="big alt" id="bGuardaMenu">💾 Guardar y publicar este menú</button></div>
+  </section>
+  <section id="vMsg" hidden>
+    <div class="card">
+      <h2>💬 Mensaje del día para WhatsApp</h2>
+      <div class="row">
+        <div><label for="mDay">¿Para qué día es el mensaje?</label><select id="mDay"></select></div>
+        <button id="mTraer" class="sm" type="button">↻ Traer el menú de ese día</button>
+      </div>
+      <p class="muted">Los productos vienen del menú que programaste en «Agregar menú manual». Los nuevos que agregues aparecen solos abajo.</p>
+    </div>
+    <div class="card">
+      <h2>Productos que van en el mensaje</h2>
+      <div id="mItems"></div>
+      <div class="row" style="margin:.3rem 0 .6rem"><button id="mAdd" class="sm" type="button">+ Otro producto (escrito a mano)</button></div>
+      <p class="muted">Toca un producto para agregarlo o quitarlo:</p>
+      <div id="mChips"></div>
+    </div>
+    <div class="card">
+      <div class="g2">
+        <div><label for="mGreet">Saludo</label><select id="mGreet"><option>buenos días</option><option>buenas tardes</option><option>buenas noches</option></select></div>
+        <div><label for="mTone">Tono</label><select id="mTone"><option value="soft">Suave, con disculpa</option><option value="short">Breve</option></select></div>
+      </div>
+      <label for="mSpecial">Frase especial (opcional)</label><input type="text" id="mSpecial" placeholder="el famosísimo viernes de roles">
+      <label class="ck"><input type="checkbox" id="mOptout" checked> Incluir aviso para dejar de recibir mensajes</label>
+    </div>
+    <div class="card">
+      <h2>Mensaje listo</h2>
+      <div class="burbuja" id="mOut" aria-live="polite"></div>
+      <div class="row" style="margin-top:.7rem"><button id="mAgain" type="button">🔄 Otra variación</button><button id="mCopy" type="button" class="pri">Copiar mensaje</button></div>
+      <p class="muted" id="mStatus"></p>
+      <p class="muted">Pégalo en tu lista de difusión, Estado o Canal. Revisa que coincida con el menú antes de enviar.</p>
+    </div>
   </section>
   <section id="vHist" hidden>
     <div class="card">
@@ -273,6 +313,121 @@ $("bBorrar").onclick = async () => {
   $("dProd").close(); setDirty(true); pintarTodo(); await publicar();
 };
 
+/* ---------- Mensaje del día (WhatsApp) ---------- */
+(function () {
+  const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const POOL = {
+    ms: ["el infaltable","nuestro delicioso","nuestro rico","el ya famoso","nuestro tradicional","el irresistible"],
+    fs: ["la infaltable","nuestra deliciosa","nuestra rica","la ya famosa","nuestra tradicional","la irresistible"],
+    mp: ["los infaltables","nuestros deliciosos","nuestros ricos","los ya famosos","nuestros tradicionales","los irresistibles"],
+    fp: ["las infaltables","nuestras deliciosas","nuestras ricas","las ya famosas","nuestras tradicionales","las irresistibles"]
+  };
+  const GL = { ms: "el / masc.", fs: "la / fem.", mp: "los / masc. pl.", fp: "las / fem. pl." };
+  const PROPIOS = ["Mochi", "Aslan", "Chencho"];
+  let items = [], seed = Math.floor(Math.random() * 1e6);
+
+  const guess = name => { const w = (name.trim().split(/\s+/)[0] || "").toLowerCase(); return (/a(s)?$/.test(w) ? "f" : "m") + (/s$/.test(w) ? "p" : "s"); };
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const joinEs = l => l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1];
+  const bonito = n => { n = n.trim(); const w = n.split(/\s+/)[0]; return PROPIOS.includes(w) || (w.length > 1 && w === w.toUpperCase()) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
+  const desde = p => (p.c || "") === "Gelatinas" ? { id: p.id, name: "gelatina de " + bonito(p.n), g: "fs", grupo: true } : { id: p.id, name: bonito(p.n), g: guess(p.n) };
+
+  function opcionesDia() {
+    const s = $("mDay"); s.innerHTML = ""; const base = new Date(); base.setHours(12, 0, 0, 0); let n = 0;
+    for (let k = 0; k <= 14 && n < 7; k++) {
+      const d = new Date(base); d.setDate(base.getDate() + k); const w = d.getDay(); if (w === 0 || w === 6) continue; n++;
+      const o = document.createElement("option"); o.value = iso(d); o.textContent = (k === 0 ? "hoy · " : k === 1 ? "mañana · " : "") + DIAS[w] + " " + d.getDate(); s.appendChild(o);
+    }
+    s.value = proxDia();
+  }
+  function traer() {
+    if (!D) return;
+    const set = new Set((D.programacion || {})[$("mDay").value] || D.productos.filter(p => p.siempre).map(p => p.id));
+    items = D.productos.filter(p => set.has(p.id) && !p.agotado).map(desde);
+    pintarItems(); pintarChips(); build();
+  }
+  function pintarItems() {
+    const box = $("mItems"); box.innerHTML = items.length ? "" : '<p class="muted">Aún no hay productos. Toca los de abajo o pulsa «Traer el menú de ese día».</p>';
+    items.forEach((it, i) => {
+      const d = document.createElement("div"); d.className = "mitem";
+      const inp = document.createElement("input"); inp.type = "text"; inp.value = it.name; inp.placeholder = "Ej. budín"; inp.setAttribute("aria-label", "Producto " + (i + 1));
+      const sel = document.createElement("select"); sel.setAttribute("aria-label", "Género y número");
+      Object.keys(GL).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = GL[k]; sel.appendChild(o); });
+      sel.value = it.g;
+      inp.oninput = () => { it.name = inp.value; if (it.auto !== false) { it.g = guess(it.name); sel.value = it.g; } build(); };
+      sel.onchange = () => { it.g = sel.value; it.auto = false; build(); };
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "✕"; del.setAttribute("aria-label", "Quitar producto");
+      del.onclick = () => { items.splice(i, 1); pintarItems(); pintarChips(); build(); };
+      d.append(inp, sel, del); box.appendChild(d);
+    });
+  }
+  function pintarChips() {
+    const box = $("mChips");
+    if (!D) { box.innerHTML = '<p class="muted">Conecta con GitHub para ver tus productos.</p>'; return; }
+    const en = new Set(items.map(i => i.id).filter(Boolean)), g = {};
+    D.productos.forEach(p => (g[p.c || "Otros"] ||= []).push(p));
+    box.innerHTML = Object.entries(g).map(([c, a]) => `<h3>${esc(c)}</h3><div class="chips">${a.map(p => `<button type="button" class="${en.has(p.id) ? "on" : ""}" data-pid="${esc(p.id)}">${en.has(p.id) ? "✓ " : "+ "}${esc(p.n)}${p.agotado ? " (agotado)" : ""}</button>`).join("")}</div>`).join("");
+  }
+  $("mChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-pid]"); if (!b) return;
+    const i = items.findIndex(x => x.id === b.dataset.pid);
+    if (i >= 0) items.splice(i, 1); else { const p = D.productos.find(x => x.id === b.dataset.pid); if (p) items.push(desde(p)); }
+    pintarItems(); pintarChips(); build();
+  });
+  const closing = d => d === 1 ? "un bendecido inicio de semana" : d === 5 ? "un excelente viernes" : (d === 6 || d === 0) ? "un excelente fin de semana" : "un bendecido día";
+
+  function build() {
+    const vivos = items.filter(i => i.name.trim());
+    const pool = {}; Object.keys(POOL).forEach(k => pool[k] = shuffle(POOL[k])); const usados = {};
+    const art = g => { usados[g] = usados[g] || 0; return pool[g][usados[g]++ % pool[g].length]; };
+    const frases = []; let hecho = false;
+    vivos.forEach(it => {
+      if (it.grupo) {   // todas las gelatinas juntas: «gelatinas de fresa, mosaico y durazno»
+        if (hecho) return; hecho = true;
+        const sab = vivos.filter(x => x.grupo).map(x => x.name.trim().replace(/^gelatinas?\s+de\s+/i, ""));
+        frases.push(art(sab.length > 1 ? "fp" : "fs") + " " + (sab.length > 1 ? "gelatinas de " : "gelatina de ") + joinEs(sab)); return;
+      }
+      frases.push(art(it.g) + " " + it.name.trim());
+    });
+    const list = joinEs(frases), f = $("mDay").value, dsel = new Date(f + "T12:00").getDay();
+    const man = new Date(); man.setDate(man.getDate() + 1);
+    const dayRef = f === iso(new Date()) ? "hoy" : f === iso(man) ? pick(["el día de mañana", "mañana"]) : "el " + DIAS[dsel];
+    const greet = $("mGreet").value, special = $("mSpecial").value.trim(), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    let t;
+    if ($("mTone").value === "soft") {
+      const intro = pick([`🐱 Hola, ${greet}, espero te encuentres bien y te pido una disculpa por la molestia, prometo ser breve 🙏`, `🐱 Hola, ${greet}. Perdón por interrumpir tu día, solo paso un momento 🙏`, `🐱 Hola, ${greet}, espero estés muy bien. Disculpa la molestia, será un mensaje cortito 🙏`]);
+      const body = pick([`Sólo pasaba a comentarte que ${dayRef} tendremos ${list} 🍰`, `Te cuento que ${dayRef} en Mochis tendremos ${list} 🍰`, `Quería avisarte que ${dayRef} tendremos ${list} 🍰`]);
+      const cta = pick(["Por si algo se te llega a antojar, con todo gusto anoto tu pedido. Y si no, no hay ningún problema 🤗", "Si algo te llama la atención, con gusto anoto tu pedido. Si no, sin compromiso alguno 🤗", "Si se te antoja algo, me avisas y te lo aparto con mucho gusto. Si no, cero problema 🤗"]);
+      t = [intro, body, special ? cap(special) + " 🥐" : "", cta, `Que tengas ${pick({ "buenos días": ["un excelente día", "un lindo día"], "buenas tardes": ["una excelente tarde", "un lindo día"], "buenas noches": ["una excelente noche", "una linda noche"] }[greet])} y ${closing(dsel)} 🫶`].filter(Boolean).join("\n\n");
+    } else {
+      t = [`${pick(["Hola 🐱", "Hola, " + greet + " 🐱"])} perdón por interrumpir. Solo paso a avisarte que ${dayRef} tendremos ${list}.`, special ? cap(special) + " 🥐" : "", "Si te interesa, me avisas y te lo aparto 🤗 ¡Saludos!"].filter(Boolean).join("\n\n");
+    }
+    if ($("mOptout").checked) t += "\n\n(Si prefieres no recibir estos avisos, solo dímelo y te quito de la lista.)";
+    $("mOut").textContent = vivos.length ? t : "Agrega al menos un producto para generar el mensaje.";
+    $("mStatus").textContent = "";
+  }
+
+  $("mAdd").onclick = () => { items.push({ name: "", g: "ms" }); pintarItems(); pintarChips(); build(); };
+  $("mTraer").onclick = traer;
+  $("mDay").onchange = traer;
+  ["mGreet", "mTone", "mSpecial", "mOptout"].forEach(id => $(id).addEventListener("input", build));
+  $("mAgain").onclick = () => { seed = Math.floor(Math.random() * 1e6); build(); };
+  $("mCopy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("mOut").textContent); $("mStatus").textContent = "Mensaje copiado ✓"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("mOut")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("mStatus").textContent = "Selecciona y copia el texto marcado."; }
+  };
+  $("bMsg").onclick = () => {
+    const v = $("vMsg"); v.hidden = !v.hidden; if (v.hidden) return;
+    if (!D) msg("Primero conecta con GitHub.", true);
+    opcionesDia(); traer(); v.scrollIntoView({ behavior: "smooth" });
+  };
+  window.msgSync = pintarChips;   // cuando cambian los productos, los botones se actualizan solos
+  const h = new Date().getHours(); $("mGreet").value = h < 12 ? "buenos días" : h < 19 ? "buenas tardes" : "buenas noches";
+  opcionesDia(); pintarItems(); pintarChips(); build();
+})();
+
 /* ---------- Historia y redes ---------- */
 function pintarHist() {
   if (!D) return; const h = D.historia || {}, r = h.redes || {};
@@ -291,7 +446,7 @@ $("bGuardaHist").onclick = async () => {
 };
 
 /* ---------- Conexión ---------- */
-function pintarTodo() { pintarMenu(); }
+function pintarTodo() { pintarMenu(); if (window.msgSync) window.msgSync(); }
 $("bCfg").onclick = () => { $("o").value = cfg.owner || ""; $("r").value = cfg.repo || ""; $("b").value = cfg.branch || "main"; $("t").value = cfg.token || ""; $("dCfg").showModal(); };
 $("bCerrar").onclick = () => $("dCfg").close();
 $("bConn").onclick = async () => {
