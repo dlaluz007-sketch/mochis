@@ -24,7 +24,7 @@ h1 span,.card h2{display:inline-block;font:800 clamp(1.8rem,7vw,2.5rem)/1.1 "Bal
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.9rem}
 .of{background:#fff;border-radius:18px;padding:.5rem;box-shadow:0 6px 14px rgba(90,46,34,.12);display:flex;flex-direction:column}
 .im{position:relative;aspect-ratio:4/3;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
-.im::before{content:"🛍️"}
+.im::before{content:"🛏️"}
 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .eti{position:absolute;top:6px;left:6px;z-index:2;background:var(--acc);color:#fff;font:800 .78rem "Baloo 2",sans-serif;border-radius:99px;padding:.05rem .6rem}
 .of h3{font:700 1rem/1.2 "Baloo 2",sans-serif;margin:.5rem .2rem .1rem}
@@ -69,13 +69,13 @@ fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json
     const msg = `Hola, me interesa *${o.n}* de ${NOMBRE}${o.p ? " (" + o.p + ")" : ""}. ¿Me das más información?`;
     return `<article class="of"><div class="im">${ok(o.img) ? `<img src="${esc(o.img)}" alt="${esc(o.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}${o.e ? `<span class="eti">${esc(o.e)}</span>` : ""}</div>
       <h3>${esc(o.n)}</h3><div class="pr">${o.p ? `<b>${esc(o.p)}</b>` : ""}${o.a ? `<s>${esc(o.a)}</s>` : ""}</div>${o.v ? `<p class="vig">${esc(o.v)}</p>` : ""}
-      <div class="bt">${ok(o.u) ? `<a class="sec" href="${esc(o.u)}" target="_blank" rel="noopener noreferrer">Ver en la tienda</a>` : ""}${wa ? `<a class="pri" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 Lo quiero</a>` : ""}</div></article>`;
+      <div class="bt">${ok(o.u) ? `<a class="sec" href="${esc(o.u)}" rel="noopener">Ver en la tienda</a>` : ""}${wa ? `<a class="pri" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 Lo quiero</a>` : ""}</div></article>`;
   }).join(""); $("sOf").hidden = !of.length;
   const ca = (c.catalogos || []).filter(x => x.t && (ok(x.u) || ok(x.ui)));
-  $("cats").innerHTML = ca.map(x => `<div class="cat"><div><b>${esc(x.t)}</b>${x.v ? `<small>${esc(x.v)}</small>` : ""}</div><div class="bt" style="padding:0">${ok(x.u) ? `<a class="pri" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">⬇ ${/\.pdf$/i.test(x.u) ? "Descargar" : "Ver / descargar"}</a>` : ""}${ok(x.ui) ? `<a class="sec" href="${esc(x.ui)}" target="_blank" rel="noopener noreferrer">Ver interactivo</a>` : ""}</div></div>`).join(""); $("sCat").hidden = !ca.length;
+  $("cats").innerHTML = ca.map(x => `<div class="cat"><div><b>${esc(x.t)}</b>${x.v ? `<small>${esc(x.v)}</small>` : ""}</div><div class="bt" style="padding:0">${ok(x.u) ? `<a class="pri" href="${esc(x.u)}" rel="noopener">⬇ ${/\.pdf$/i.test(x.u) ? "Descargar" : "Ver / descargar"}</a>` : ""}${ok(x.ui) ? `<a class="sec" href="${esc(x.ui)}" rel="noopener">Ver interactivo</a>` : ""}</div></div>`).join(""); $("sCat").hidden = !ca.length;
   const en = (c.enlaces || []).filter(x => x.t && ok(x.u));
-  $("enlaces").innerHTML = en.map(x => `<a class="sec" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join("");
-  $("mi").innerHTML = (ok(c.miTienda) ? `<a class="pri" href="${esc(c.miTienda)}" target="_blank" rel="noopener noreferrer">🛒 Compra conmigo</a> ` : "") + (ok(c.oficial) ? `<a class="sec" href="${esc(c.oficial)}" target="_blank" rel="noopener noreferrer">Sitio oficial de ${NOMBRE}</a>` : "");
+  $("enlaces").innerHTML = en.map(x => `<a class="sec" href="${esc(x.u)}" rel="noopener">${esc(x.t)}</a>`).join("");
+  $("mi").innerHTML = (ok(c.miTienda) ? `<a class="pri" href="${esc(c.miTienda)}" rel="noopener">🛒 Compra conmigo</a> ` : "") + (ok(c.oficial) ? `<a class="sec" href="${esc(c.oficial)}" rel="noopener">Sitio oficial de ${NOMBRE}</a>` : "");
   $("sEnl").hidden = !en.length && !$("mi").innerHTML;
   const f = c.actualizado ? new Date(c.actualizado + "T12:00").toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) : "";
   $("aviso").textContent = `Precios y promociones de ${NOMBRE}, sujetos a cambios y a las condiciones de compra del sitio oficial.` + (f ? ` Actualizado el ${f}.` : "");

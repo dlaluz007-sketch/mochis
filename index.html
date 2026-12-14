@@ -147,6 +147,10 @@ dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
 .btn-marca:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .pedido + .buzonBtn{margin:0 0 1.4rem}
 @media (prefers-reduced-motion:reduce){.btn-marca{transition:none}}
+.navtop{display:flex;flex-wrap:wrap;gap:.2rem .8rem;justify-content:center;margin-top:.2rem}
+.navtop .histlink{margin-top:.7rem}
+@media (max-width:480px){.navtop{gap:.2rem .55rem}.navtop .histlink{font-size:.88rem;padding:.5rem .85rem .4rem}}
+@media (max-width:380px){.navtop{gap:.2rem .4rem}.navtop .histlink{font-size:.78rem;padding:.45rem .65rem .35rem}}
 </style>
 </head>
 <body>
@@ -162,7 +166,7 @@ dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
     <p class="lema" id="lema"></p>
     <p class="frase" id="frase" hidden></p>
     <span class="hoy" id="hoy"></span><br>
-    <a class="histlink" href="historia.html">📖 Conoce la historia de Mochis</a>
+    <div class="navtop"><a class="histlink" href="historia.html">📖 Conoce la historia de Mochis</a><a class="histlink" href="menu.html">🍽️ Menú</a></div>
   </header>
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
   <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
@@ -259,6 +263,8 @@ function seccion(titulo, items, extra=""){
   return `<section class="seccion ${extra}"><h2><span>${esc(titulo)}</span></h2>${html}</section>`;
 }
 
+// «Tortas y ensaladas» (versión anterior) se separa sola en «Tortas y pambazos» y «Ensaladas»
+const apartado = p => { const c = p.c || "Otros"; return c === "Tortas y ensaladas" ? (/^ensalada/i.test(p.n) ? "Ensaladas" : "Tortas y pambazos") : c; };
 function pintar(){
   const f = fechas[sel], nombre = DIAS[f.getDay()];
   const man = new Date(); man.setDate(man.getDate() + 1);
@@ -271,7 +277,7 @@ function pintar(){
   const temp = lista.filter(p => p.temporada), resto = lista.filter(p => !p.temporada);
   if (temp.length) out += seccion((DATA.config && DATA.config.tituloTemporada) || "De temporada 🍂", temp, "temporada");
   const grupos = {};
-  resto.forEach(i => (grupos[i.c || "Otros"] ||= []).push(i));
+  resto.forEach(i => (grupos[apartado(i)] ||= []).push(i));
   out += Object.entries(grupos).map(([g, arr]) => seccion(g, arr)).join("");
   $("lista").innerHTML = lista.length ? out : `<div class="vacio">Todavía no hay productos para este día. Vuelve pronto.</div>`;
   $("dias").innerHTML = fechas.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i===sel}">${cap(DIAS[d.getDay()])} ${d.getDate()}${i===0?(esManana?" (mañana)":" (próximo)"):""}</button>`).join("");
