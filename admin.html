@@ -59,6 +59,11 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 @media(max-width:560px){.g2{grid-template-columns:1fr}}
 .burbuja{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:.9rem 1rem;white-space:pre-wrap;min-height:110px;line-height:1.55}
+.ofe{border:2px dashed var(--line);border-radius:14px;padding:.7rem;margin-bottom:.7rem;background:#fff}
+.ofe .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.4rem .6rem}
+.ofe label{margin:.3rem 0 .1rem}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;margin:.4rem .5rem .2rem 0;vertical-align:middle}
+#catBox h3{display:block;margin:1.1rem 0 .5rem;background:none;color:var(--pink);padding:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -72,6 +77,8 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
     <button class="big" id="bManual">🗓️ Agregar menú manual</button>
     <button class="big alt" id="bNuevo">➕ Agregar producto nuevo</button>
     <button class="big" id="bMsg" style="background:#c8641a;border-color:#c8641a">💬 Mensaje del día</button>
+    <button class="big" id="bBw" style="background:#0a8aa0;border-color:#0a8aa0">🛍️ Betterware</button>
+    <button class="big" id="bVi" style="background:#5e0c5c;border-color:#5e0c5c">🛍️ Vianney</button>
     <button class="big" id="bHist" style="background:#7b4636;border-color:#7b4636">📖 Historia y redes</button>
   </div>
 
@@ -90,6 +97,7 @@ dialog::backdrop{background:rgba(90,46,34,.5)}
     </div>
     <div class="acciones"><button class="big alt" id="bGuardaMenu">💾 Guardar y publicar este menú</button></div>
   </section>
+  <section id="vCat" hidden><div class="card" id="catBox"></div></section>
   <section id="vMsg" hidden>
     <div class="card">
       <h2>💬 Mensaje del día para WhatsApp</h2>
@@ -427,6 +435,81 @@ $("bBorrar").onclick = async () => {
   window.msgSync = pintarChips;   // cuando cambian los productos, los botones se actualizan solos
   const h = new Date().getHours(); $("mGreet").value = h < 12 ? "buenos días" : h < 19 ? "buenas tardes" : "buenas noches";
   opcionesDia(); pintarItems(); pintarChips(); build();
+})();
+
+/* ---------- Catálogos Betterware / Vianney ---------- */
+(function () {
+  const NOM = { betterware: "Betterware", vianney: "Vianney" }, ETQ = ["", "Oferta", "Nuevo", "Temporada", "Más vendido", "Colección", "Outlet"];
+  let marca = null;
+  const B = () => { D.catalogos ||= {}; return D.catalogos[marca] ||= { intro: "", miTienda: "", oficial: "", ofertas: [], catalogos: [], enlaces: [] }; };
+  const okUrl = u => !u || /^https?:\/\//i.test(u) || /^(fotos|catalogos)\//.test(u);
+  const inp = (p, v, ph) => `<input data-p="${p}" value="${esc(v)}" placeholder="${ph || ""}">`;
+  const fld = (t, h) => `<div><label>${t}</label>${h}</div>`;
+  const ofe = (o, i) => `<div class="ofe"><div class="g3">${fld("Nombre", inp(`ofertas.${i}.n`, o.n))}${fld("Precio", inp(`ofertas.${i}.p`, o.p, "$499"))}${fld("Precio anterior", inp(`ofertas.${i}.a`, o.a, "$700"))}
+    ${fld("Etiqueta", `<select data-p="ofertas.${i}.e">${ETQ.map(x => `<option ${x === (o.e || "") ? "selected" : ""}>${x}</option>`).join("")}</select>`)}
+    ${fld("Vigencia / condiciones", inp(`ofertas.${i}.v`, o.v))}${fld("Enlace del producto", inp(`ofertas.${i}.u`, o.u, "https://..."))}
+    ${fld("Imagen (enlace o sube archivo)", inp(`ofertas.${i}.img`, o.img) + `<input type="file" accept="image/*" data-img="${i}">`)}</div>
+    ${o.img ? `<img class="thumb" src="${esc(fotos[o.img] || o.img)}" alt="" referrerpolicy="no-referrer">` : ""}<button class="sm" data-del="ofertas.${i}">Quitar</button></div>`;
+  const cat = (c, i) => `<div class="ofe"><div class="g3">${fld("Nombre del catálogo", inp(`catalogos.${i}.t`, c.t))}${fld("Vigencia", inp(`catalogos.${i}.v`, c.v, "Diciembre 2026"))}
+    ${fld("Enlace de descarga (o sube el PDF)", inp(`catalogos.${i}.u`, c.u, "https://...") + `<input type="file" accept="application/pdf" data-pdf="${i}">`)}${fld("Enlace del catálogo interactivo", inp(`catalogos.${i}.ui`, c.ui, "https://..."))}</div>
+    <button class="sm" data-del="catalogos.${i}">Quitar</button></div>`;
+  const enl = (e, i) => `<div class="ofe"><div class="g3">${fld("Texto del botón", inp(`enlaces.${i}.t`, e.t))}${fld("Enlace", inp(`enlaces.${i}.u`, e.u, "https://..."))}</div><button class="sm" data-del="enlaces.${i}">Quitar</button></div>`;
+  function pintar() {
+    const b = B();
+    $("catBox").innerHTML = `<h2>🛍️ ${NOM[marca]}</h2>
+      <p class="muted">Lo que captures aquí se ve en la página <b>${marca}.html</b>. Usa solo material que la marca autoriza a sus vendedores.</p>
+      <label>Texto de bienvenida</label><textarea data-p="intro" rows="2">${esc(b.intro)}</textarea>
+      <label>Tu enlace personal de compra (aparece como «Compra conmigo»)</label>${inp("miTienda", b.miTienda, "https://...")}
+      <label>Sitio oficial</label>${inp("oficial", b.oficial, "https://...")}
+      <h3>Ofertas y novedades</h3>${b.ofertas.map(ofe).join("")}<button class="sm" data-add="ofertas">+ Agregar oferta</button>
+      <h3>Catálogo del mes</h3>${b.catalogos.map(cat).join("")}<button class="sm" data-add="catalogos">+ Agregar catálogo</button>
+      <h3>Enlaces rápidos a la tienda</h3>${b.enlaces.map(enl).join("")}<button class="sm" data-add="enlaces">+ Agregar enlace</button>
+      <h3>Importar (opcional)</h3><p class="muted">Pega aquí el texto con las ofertas del mes que te prepare Claude.</p><textarea id="catImp" rows="3"></textarea><button class="sm" data-imp="1">Importar</button>
+      <div class="row" style="margin-top:1rem"><button class="pri" data-save="1">💾 Guardar y publicar</button></div>`;
+  }
+  const set = (path, val) => { const k = path.split("."); let o = B(); while (k.length > 1) o = o[k.shift()]; if (val === "") delete o[k[0]]; else o[k[0]] = val; setDirty(true); };
+  function imagen(i, f) {
+    const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 800 / img.width), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const o = B().ofertas[i], p = `fotos/${marca}-${slug(o.n || "oferta")}-${Date.now().toString(36)}.jpg`;
+      fotos[p] = c.toDataURL("image/jpeg", 0.82); o.img = p; setDirty(true); pintar();
+    };
+    img.onerror = () => msg("No pude leer esa imagen.", true); img.src = u;
+  }
+  function pdf(i, f) {
+    if (f.size > 25 * 1024 * 1024) return msg("El PDF pesa más de 25 MB. Mejor pega el enlace oficial de descarga.", true);
+    const r = new FileReader();
+    r.onload = () => { const c = B().catalogos[i], p = `catalogos/${marca}-${slug(c.t || "catalogo")}-${Date.now().toString(36)}.pdf`; fotos[p] = r.result; c.u = p; setDirty(true); pintar(); msg("PDF listo. Se sube al publicar."); };
+    r.readAsDataURL(f);
+  }
+  async function guardar() {
+    const b = B();
+    b.ofertas = b.ofertas.filter(o => o.n && o.n.trim()); b.catalogos = b.catalogos.filter(c => c.t && c.t.trim()); b.enlaces = b.enlaces.filter(e => e.t && e.u);
+    const urls = [b.miTienda, b.oficial, ...b.ofertas.flatMap(o => [o.u, o.img]), ...b.catalogos.flatMap(c => [c.u, c.ui]), ...b.enlaces.map(e => e.u)];
+    if (!urls.every(okUrl)) { pintar(); return msg("Los enlaces deben empezar con https://", true); }
+    b.actualizado = iso(new Date()); setDirty(true); await publicar(); pintar();
+  }
+  function importar() {
+    try {
+      const j = JSON.parse($("catImp").value), b = B();
+      ["ofertas", "catalogos", "enlaces"].forEach(k => { if (Array.isArray(j[k])) b[k] = j[k]; });
+      ["intro", "miTienda", "oficial"].forEach(k => { if (typeof j[k] === "string") b[k] = j[k]; });
+      setDirty(true); pintar(); msg("Importado. Revisa y pulsa «Guardar y publicar».");
+    } catch (e) { msg("El texto no tiene el formato correcto.", true); }
+  }
+  const box = $("catBox");
+  box.addEventListener("input", e => { const p = e.target.dataset.p; if (p) set(p, e.target.value); });
+  box.addEventListener("click", e => {
+    const t = e.target;
+    if (t.dataset.add) { B()[t.dataset.add].push({}); setDirty(true); pintar(); }
+    else if (t.dataset.del) { const [k, i] = t.dataset.del.split("."); B()[k].splice(+i, 1); setDirty(true); pintar(); }
+    else if (t.dataset.save) guardar(); else if (t.dataset.imp) importar();
+  });
+  box.addEventListener("change", e => { const t = e.target; if (t.type !== "file" || !t.files[0]) return; if (t.dataset.img != null) imagen(+t.dataset.img, t.files[0]); if (t.dataset.pdf != null) pdf(+t.dataset.pdf, t.files[0]); });
+  const abrir = m => { if (!D) return msg("Primero conecta con GitHub.", true); const v = $("vCat"); if (!v.hidden && marca === m) { v.hidden = true; return; } marca = m; v.hidden = false; pintar(); v.scrollIntoView({ behavior: "smooth" }); };
+  $("bBw").onclick = () => abrir("betterware"); $("bVi").onclick = () => abrir("vianney");
 })();
 
 /* ---------- Historia y redes ---------- */

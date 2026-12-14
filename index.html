@@ -139,6 +139,14 @@ dialog.buzon{border:3px solid var(--brown);border-radius:22px;max-width:480px;wi
 dialog.buzon::backdrop{background:rgba(90,46,34,.55)}
 dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
 .buzon button.sec{background:transparent;color:var(--brown);border:2px solid var(--brown);box-shadow:none;margin-left:.5rem}
+.marcas{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:1.8rem 0 0;position:relative;z-index:2}
+.marcas p{flex-basis:100%;margin:0;text-align:center;color:var(--muted);font-weight:700}
+.btn-marca{flex:1 1 140px;max-width:230px;text-align:center;color:#fff;background:var(--brown);text-decoration:none;font:800 1.2rem/1.1 "Baloo 2",sans-serif;padding:.7rem 1.2rem .6rem;border-radius:8px 26px 10px 24px/20px 8px 22px 10px;box-shadow:0 4px 0 rgba(0,0,0,.25);transform:rotate(-1.2deg);transition:transform .15s}
+.btn-marca:nth-of-type(2){transform:rotate(1.2deg)}
+.btn-marca:hover{transform:rotate(0) scale(1.03)}
+.btn-marca:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.pedido + .buzonBtn{margin:0 0 1.4rem}
+@media (prefers-reduced-motion:reduce){.btn-marca{transition:none}}
 </style>
 </head>
 <body>
@@ -159,9 +167,10 @@ dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
   <div class="days" id="dias" role="group" aria-label="Día de la semana"></div>
   <p class="hint">👆 Toca los productos que quieras: se marcan con ✓ y eliges cuántos.</p>
   <div id="lista" aria-live="polite"></div>
-  <div class="buzonBtn">
-    <button type="button" id="bAbrirSug">💌 Buzón de sugerencias</button>
-    <p>¿Quieres que agreguemos o cambiemos algo?</p>
+  <div class="marcas">
+    <p>🛍️ Catálogos y ofertas del mes</p>
+    <a class="btn-marca" href="betterware.html">Betterware</a>
+    <a class="btn-marca" href="vianney.html">Vianney</a>
   </div>
   <dialog id="dSug" class="buzon" aria-labelledby="sugTit">
     <h2 id="sugTit">💌 Buzón de sugerencias</h2>
@@ -183,6 +192,10 @@ dialog.buzon h2{font:800 1.55rem "Baloo 2",sans-serif;margin:0}
     <p class="sub">¿Pedido mayor o personalizado? Escríbenos directo por WhatsApp.</p>
     <div id="tels"></div>
   </section>
+  <div class="buzonBtn">
+    <button type="button" id="bAbrirSug">💌 Buzón de sugerencias</button>
+    <p>¿Quieres que agreguemos o cambiemos algo?</p>
+  </div>
 </div>
 <footer id="pie"></footer>
 <div class="gingham"></div>

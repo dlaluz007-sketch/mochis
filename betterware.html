@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betterware · Mochis</title>
+<link rel="icon" href="logo-circulo.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf0dc;--card:#fff9ef;--brown:#5a2e22;--acc:#0a8aa0;--soft:#cfeef3;--line:#dba48f;--muted:#7a5d50}
+*{box-sizing:border-box}
+body{margin:0;color:var(--brown);font:500 16px/1.55 Quicksand,system-ui,sans-serif;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M32 46C8 28 17 8 32 21 47 8 56 28 32 46Z' fill='%23d6457f' opacity='.12'/%3E%3Cg fill='%235a2e22' opacity='.09'%3E%3Cellipse cx='108' cy='104' rx='10' ry='8'/%3E%3Ccircle cx='95' cy='91' r='4'/%3E%3Ccircle cx='105' cy='85' r='4'/%3E%3Ccircle cx='116' cy='85' r='4'/%3E%3Ccircle cx='125' cy='92' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.gingham{height:26px;background:conic-gradient(var(--soft) 25%,#fff4e4 0 50%,var(--soft) 0 75%,#fff4e4 0) 0 0/26px 26px;box-shadow:0 3px 0 rgba(90,46,34,.12)}
+.wrap{max-width:900px;margin:auto;padding:0 1.1rem 2rem}
+.volver{display:inline-block;margin:1rem 0 0;color:var(--brown);font-weight:700;text-decoration:none;border:2px dashed var(--line);border-radius:99px;padding:.2rem .9rem;background:var(--card)}
+header{text-align:center;padding:.8rem 0 .2rem}
+.logo{width:96px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 6px 16px rgba(90,46,34,.2);outline:2px dashed var(--acc);outline-offset:5px}
+h1{margin:1.2rem 0 0}
+h1 span,.card h2{display:inline-block;font:800 clamp(1.8rem,7vw,2.5rem)/1.1 "Baloo 2",sans-serif;color:#fff;background:var(--acc);padding:.3rem 1.8rem .2rem;border-radius:8px 26px 10px 24px/20px 8px 22px 10px;box-shadow:0 4px 0 rgba(0,0,0,.18);transform:rotate(-1.5deg)}
+.intro{max-width:560px;margin:.9rem auto 0}
+.card{position:relative;margin:2.3rem 0 0;padding:2rem 1rem 1.1rem;border:2px dashed var(--line);border-radius:28px;background:rgba(255,249,239,.8)}
+.card[hidden]{display:none}
+.card h2{position:absolute;top:-1.2rem;left:50%;translate:-50% 0;margin:0;white-space:nowrap;font-size:1.35rem;padding:.35rem 1.4rem .25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.9rem}
+.of{background:#fff;border-radius:18px;padding:.5rem;box-shadow:0 6px 14px rgba(90,46,34,.12);display:flex;flex-direction:column}
+.im{position:relative;aspect-ratio:4/3;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:2.6rem;overflow:hidden}
+.im::before{content:"🛍️"}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eti{position:absolute;top:6px;left:6px;z-index:2;background:var(--acc);color:#fff;font:800 .78rem "Baloo 2",sans-serif;border-radius:99px;padding:.05rem .6rem}
+.of h3{font:700 1rem/1.2 "Baloo 2",sans-serif;margin:.5rem .2rem .1rem}
+.pr{margin:0 .2rem;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap}.pr b{font:800 1.2rem "Baloo 2",sans-serif;color:var(--acc)}.pr s{color:var(--muted);font-size:.9rem}
+.vig{margin:.1rem .2rem 0;color:var(--muted);font-size:.8rem;line-height:1.3}
+.bt{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+a.pri,a.sec{text-decoration:none;font:700 .9rem Quicksand,sans-serif;border-radius:99px;padding:.3rem .9rem;text-align:center}
+a.pri{background:var(--acc);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}a.sec{border:2px solid var(--acc);color:var(--acc);background:#fff}
+a:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.cat{display:flex;gap:.6rem;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px dashed var(--line)}.cat:last-child{border:0}
+.cat small{display:block;color:var(--muted)}
+.enl{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.centro{text-align:center;margin-top:.9rem}
+.aviso{margin:1.6rem 0 0;color:var(--muted);font-size:.85rem;text-align:center}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:.4rem 1rem 1.4rem}
+</style>
+</head>
+<body>
+<div class="gingham"></div>
+<main class="wrap">
+  <a class="volver" href="index.html">← Volver a Mochis</a>
+  <header><img class="logo" src="logo-circulo.png" alt="Mochis"><h1><span>Betterware</span></h1><p class="intro" id="intro"></p></header>
+  <section class="card" id="sOf" hidden><h2>Ofertas y novedades</h2><div class="grid" id="ofertas"></div></section>
+  <section class="card" id="sCat" hidden><h2>Catálogo del mes</h2><div id="cats"></div></section>
+  <section class="card" id="sEnl" hidden><h2>Más en la tienda</h2><div class="enl" id="enlaces"></div><p class="centro" id="mi"></p></section>
+  <p class="aviso" id="aviso"></p>
+</main>
+<footer>Aprobado por Aslan 🐾</footer>
+<div class="gingham"></div>
+<script>
+const MARCA = "betterware", NOMBRE = "Betterware";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const ok = u => /^https?:\/\//i.test(u || "") || /^(fotos|catalogos)\//.test(u || "");
+fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+  const c = (j.catalogos || {})[MARCA], cfg = j.config || {};
+  const wa = cfg.whatsapp ? String(cfg.whatsapp).replace(/\D/g, "") : (cfg.telefonos && cfg.telefonos[0] ? "52" + cfg.telefonos[0].replace(/\D/g, "") : "");
+  if (!c) { $("intro").textContent = "Muy pronto compartiremos aquí las ofertas del mes. 🐾"; return; }
+  $("intro").textContent = c.intro || "";
+  const of = (c.ofertas || []).filter(o => o.n);
+  $("ofertas").innerHTML = of.map(o => {
+    const msg = `Hola, me interesa *${o.n}* de ${NOMBRE}${o.p ? " (" + o.p + ")" : ""}. ¿Me das más información?`;
+    return `<article class="of"><div class="im">${ok(o.img) ? `<img src="${esc(o.img)}" alt="${esc(o.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}${o.e ? `<span class="eti">${esc(o.e)}</span>` : ""}</div>
+      <h3>${esc(o.n)}</h3><div class="pr">${o.p ? `<b>${esc(o.p)}</b>` : ""}${o.a ? `<s>${esc(o.a)}</s>` : ""}</div>${o.v ? `<p class="vig">${esc(o.v)}</p>` : ""}
+      <div class="bt">${ok(o.u) ? `<a class="sec" href="${esc(o.u)}" target="_blank" rel="noopener noreferrer">Ver en la tienda</a>` : ""}${wa ? `<a class="pri" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 Lo quiero</a>` : ""}</div></article>`;
+  }).join(""); $("sOf").hidden = !of.length;
+  const ca = (c.catalogos || []).filter(x => x.t && (ok(x.u) || ok(x.ui)));
+  $("cats").innerHTML = ca.map(x => `<div class="cat"><div><b>${esc(x.t)}</b>${x.v ? `<small>${esc(x.v)}</small>` : ""}</div><div class="bt" style="padding:0">${ok(x.u) ? `<a class="pri" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">⬇ ${/\.pdf$/i.test(x.u) ? "Descargar" : "Ver / descargar"}</a>` : ""}${ok(x.ui) ? `<a class="sec" href="${esc(x.ui)}" target="_blank" rel="noopener noreferrer">Ver interactivo</a>` : ""}</div></div>`).join(""); $("sCat").hidden = !ca.length;
+  const en = (c.enlaces || []).filter(x => x.t && ok(x.u));
+  $("enlaces").innerHTML = en.map(x => `<a class="sec" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join("");
+  $("mi").innerHTML = (ok(c.miTienda) ? `<a class="pri" href="${esc(c.miTienda)}" target="_blank" rel="noopener noreferrer">🛒 Compra conmigo</a> ` : "") + (ok(c.oficial) ? `<a class="sec" href="${esc(c.oficial)}" target="_blank" rel="noopener noreferrer">Sitio oficial de ${NOMBRE}</a>` : "");
+  $("sEnl").hidden = !en.length && !$("mi").innerHTML;
+  const f = c.actualizado ? new Date(c.actualizado + "T12:00").toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) : "";
+  $("aviso").textContent = `Precios y promociones de ${NOMBRE}, sujetos a cambios y a las condiciones de compra del sitio oficial.` + (f ? ` Actualizado el ${f}.` : "");
+}).catch(() => { $("intro").textContent = "No pude cargar la página. Intenta de nuevo en un momento."; });
+</script>
+</body>
+</html>

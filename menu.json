@@ -208,25 +208,236 @@
    "siempre": true
   }
  ],
- "programacion": {
-  "2026-12-08": [
-   "budin",
-   "panque-de-naranja",
-   "rompope",
-   "fresa",
-   "mazapan",
-   "chocolate"
-  ]
- },
+ "programacion": {},
  "historia": {
   "titulo": "Nuestra historia",
-  "historia": "Mochis nació del cariño por el buen café, los panecillos recién hechos y, por supuesto, de tres michis: Aslan, Mochi y Chencho.\n\nLa idea nacio , por el enorme apego y cariño hacia los gatos..... y por que nuestro gatito Aslan es como para todos los amantes de los gatos un gatito muy especial y cariñoso, es muy limpio y educado, el es pocos gestos , y solo mauya por 4 razones , tiene hambre , tiene sed , donde hace sus necesidades cree que ya esta demaciado sucio (aunque no) y la ultima es por que alguno de sus hermanos gatos se ha salido de la casa.. sin embargo Aslan no es el nombre de este pequeño emprendimiento.... dado que antes de todo esto , el era gatito unico , pero estaba solito y no tenia con quien jugar, y le trajimos en un inicio una compañera (temperence) la cual el señor que nos la dio en adopcion dijo , afirmo y confirmo que segun era hembra , por ello el nombre , conforme al pasar de los dias , notamos que Aslan , la rechazaba , le hacia feo y se alejaba , aunque era muy cariñosa no se podia acerca a el , pensamos que quiza como era pequeña el podria ser en demacia celoso y querria la atencion solo para el , asi que andaban cada quien por su lado , hasta que llego la visita con el veterinario y reafirmo lo que Aslan quiza ya sabia .... La gatita no era gata , era Gato , asi que entendimos muchas cosas y el por que del rechazo... (Continuara)",
+  "historia": "Mochis nació del cariño por el buen café, los panecillos recién hechos y, por supuesto, de tres michis: Aslan, Mochi y Chencho.\n\nEste es un texto de ejemplo. Entra al panel de administración, a «Historia y redes», y cuenta aquí cómo empezó todo, por qué surgió Mochis y de dónde viene su nombre.",
   "mision": "Endulzar el día de quien nos visita con panecillos, gelatinas y antojos hechos con cariño, con atención cercana y de calidad.",
-  "vision": "Ser el lugar favorito de entrega de nuestra comunidad para disfrutar un café y un antojo, creciendo siempre de la mano de nuestros clientes y de nuestros michis.",
+  "vision": "Ser el lugar favorito de nuestra comunidad para disfrutar un café y un antojo, creciendo siempre de la mano de nuestros clientes y de nuestros michis.",
   "redes": {
    "facebook": "https://www.facebook.com/profile.php?id=61594011641363",
    "instagram": "",
    "tiktok": "https://www.tiktok.com/@salvadordelaluz4"
+  }
+ },
+ "catalogos": {
+  "betterware": {
+   "intro": "Ofertas y novedades del catálogo del mes. Si algo te gusta, pídemelo por WhatsApp 🏠",
+   "miTienda": "",
+   "oficial": "https://betterware.com.mx/",
+   "actualizado": "2026-12-12",
+   "ofertas": [
+    {
+     "id": "bw1",
+     "n": "Jarra Calienta Fácil Select",
+     "p": "$499",
+     "a": "$700",
+     "e": "Oferta",
+     "v": "Precio de promoción: aplican condiciones de compra",
+     "u": "https://betterware.com.mx/products/jarra-calienta-facil-select-26093",
+     "img": "https://betterware.com.mx/cdn/shop/files/26093-1-Jarra-Calienta-Facil-Select-Betterware.jpg?v=1792496531&width=600"
+    },
+    {
+     "id": "bw2",
+     "n": "Buró Smart Pardo",
+     "p": "$649",
+     "a": "$1,000",
+     "e": "Oferta",
+     "v": "Precio de promoción: aplican condiciones de compra",
+     "u": "https://betterware.com.mx/products/buro-smart-pardo-26831",
+     "img": "https://betterware.com.mx/cdn/shop/files/26831-1-Buro-Smart-Pardo-Betterware.jpg?v=1792496532&width=600"
+    },
+    {
+     "id": "bw3",
+     "n": "Masajeador Confort Plus",
+     "p": "$799",
+     "a": "$1,400",
+     "e": "Oferta",
+     "v": "Precio de promoción: aplican condiciones de compra",
+     "u": "https://betterware.com.mx/products/masajeador-confort-plus-26265",
+     "img": "https://betterware.com.mx/cdn/shop/files/26265-1-Masajeador-Confort-Plus-Betterware.jpg?v=1795097408&width=600"
+    },
+    {
+     "id": "bw4",
+     "n": "B Blender Turbo",
+     "p": "$699",
+     "a": "$1,200",
+     "e": "Oferta",
+     "v": "Precio de promoción: aplican condiciones de compra",
+     "u": "https://betterware.com.mx/products/b-blender-turbo-24649",
+     "img": "https://betterware.com.mx/cdn/shop/files/26572-1-B-Blender-Turbo-Betterware.jpg?v=1795097408&width=600"
+    },
+    {
+     "id": "bw5",
+     "n": "Taza Inox Blue",
+     "p": "$249",
+     "e": "Nuevo",
+     "u": "https://betterware.com.mx/products/taza-inox-blue-26598",
+     "img": "https://betterware.com.mx/cdn/shop/files/26598-1-Taza-Inox-Blue-Betterware.jpg?v=1795097406&width=600"
+    },
+    {
+     "id": "bw6",
+     "n": "Taza Barbie",
+     "p": "$299",
+     "e": "Nuevo",
+     "u": "https://betterware.com.mx/products/taza-barbie-26597",
+     "img": "https://betterware.com.mx/cdn/shop/files/26597-1-Taza-Barbie-Betterware.jpg?v=1795097408&width=600"
+    }
+   ],
+   "catalogos": [
+    {
+     "id": "bwc1",
+     "t": "Catálogo digital Betterware",
+     "v": "El vigente del mes, en el sitio oficial",
+     "u": "https://betterware.com.mx/pages/catalogo-digital"
+    }
+   ],
+   "enlaces": [
+    {
+     "t": "Ofertas",
+     "u": "https://betterware.com.mx/collections/ofertas"
+    },
+    {
+     "t": "Todos los productos",
+     "u": "https://betterware.com.mx/collections/all"
+    },
+    {
+     "t": "Catálogo digital",
+     "u": "https://betterware.com.mx/pages/catalogo-digital"
+    }
+   ]
+  },
+  "vianney": {
+   "intro": "Edredones, sábanas, cobertores y decoración para tu hogar. Pídeme lo que te guste por WhatsApp 🛏️",
+   "miTienda": "",
+   "oficial": "https://vianney.com.mx/",
+   "actualizado": "2026-12-12",
+   "ofertas": [
+    {
+     "id": "vi1",
+     "n": "Relleno de Cojín Basic",
+     "p": "$89.25",
+     "a": "$105.00",
+     "e": "Oferta",
+     "v": "15% de descuento",
+     "u": "https://vianney.com.mx/products/relleno-de-cojin-basic"
+    },
+    {
+     "id": "vi2",
+     "n": "Almohada Vialifresh Super Confort",
+     "p": "Desde $126.65",
+     "a": "$149.00",
+     "e": "Oferta",
+     "v": "15% de descuento",
+     "u": "https://vianney.com.mx/products/almohada-vialifresh-super-confort"
+    },
+    {
+     "id": "vi3",
+     "n": "Edredón Novo Cobalto",
+     "p": "Desde $369",
+     "e": "Más vendido",
+     "u": "https://vianney.com.mx/products/edredon-novo-cobalto"
+    },
+    {
+     "id": "vi4",
+     "n": "Sábanas Viasoft Lila",
+     "p": "Desde $449",
+     "e": "Más vendido",
+     "u": "https://vianney.com.mx/products/sabanas-viasoft-lila"
+    },
+    {
+     "id": "vi5",
+     "n": "Cobertor Invernal Himalaya",
+     "p": "Desde $749",
+     "e": "Más vendido",
+     "u": "https://vianney.com.mx/products/cobertor-everest-himalaya"
+    },
+    {
+     "id": "vi6",
+     "n": "Colección Navidad",
+     "e": "Colección",
+     "u": "https://vianney.com.mx/collections/navidad-26",
+     "img": "https://vianney.com.mx/cdn/shop/files/NOVEDADES_1_b3e60478-c053-49dc-8db0-a9fa43876ab4.jpg?v=1786666026"
+    },
+    {
+     "id": "vi7",
+     "n": "Diseños en tendencia",
+     "e": "Colección",
+     "u": "https://vianney.com.mx/collections/texturas-26",
+     "img": "https://vianney.com.mx/cdn/shop/files/NOVEDADES_2_14e88079-4cc9-44f9-8ef5-4b397ad010f5.jpg?v=1786666026"
+    },
+    {
+     "id": "vi8",
+     "n": "Las frazadas más calientes",
+     "e": "Colección",
+     "u": "https://vianney.com.mx/collections/frazadas-invierno",
+     "img": "https://vianney.com.mx/cdn/shop/files/NOVEDADES_6_aa273aac-87fd-4527-993e-af28ccf465cf.jpg?v=1786666026"
+    }
+   ],
+   "catalogos": [
+    {
+     "id": "vc1",
+     "t": "Vianney 26-27",
+     "u": "https://bit.ly/Vianney_26-27",
+     "ui": "https://vianney.com.mx/pages/catalogo-vianney"
+    },
+    {
+     "id": "vc2",
+     "t": "Invierno 26-27",
+     "u": "https://bit.ly/vianneyinvierno26-27_mx",
+     "ui": "https://vianney.com.mx/pages/catalogo-invierno"
+    },
+    {
+     "id": "vc3",
+     "t": "Navidad 26-27",
+     "u": "https://bit.ly/vianney_navidad26-27",
+     "ui": "https://vianney.com.mx/collections/accesorios-navidad"
+    },
+    {
+     "id": "vc4",
+     "t": "Bebé 26-27",
+     "u": "https://bit.ly/vianneybebe26-27_mx",
+     "ui": "https://vianney.com.mx/pages/catalogo-bebe-2022-2023"
+    },
+    {
+     "id": "vc5",
+     "t": "Biasi 2027",
+     "u": "https://bit.ly/vianneybiasi2027",
+     "ui": "https://vianney.com.mx/pages/catalogo-biasi"
+    },
+    {
+     "id": "vc6",
+     "t": "Chavos 26",
+     "u": "https://bit.ly/VChavos26",
+     "ui": "https://vianney.com.mx/pages/catalogo-chavos-2022-2023"
+    }
+   ],
+   "enlaces": [
+    {
+     "t": "Navidad",
+     "u": "https://vianney.com.mx/collections/navidad-2026"
+    },
+    {
+     "t": "Nuevo",
+     "u": "https://vianney.com.mx/collections/vianney26-27-mx"
+    },
+    {
+     "t": "Tendencia",
+     "u": "https://vianney.com.mx/pages/temporada"
+    },
+    {
+     "t": "Outlet",
+     "u": "https://vianney.com.mx/collections/outlet-27"
+    },
+    {
+     "t": "Última oportunidad",
+     "u": "https://vianney.com.mx/collections/impulso"
+    },
+    {
+     "t": "Lo más vendido",
+     "u": "https://vianney.com.mx/collections/todos-los-productos"
+    }
+   ]
   }
  }
 }
