@@ -216,6 +216,16 @@
    "siempre": true,
    "temporada": true,
    "img": "fotos/banderillas-mxp3w5rx.jpg"
+  },
+  {
+   "id": "papas-gajo-3upv",
+   "n": "Papas Gajo",
+   "d": "Deliciosas papas cortadas en gajos, doraditas por fuera y suaves por dentro, sazonadas con una deliciosa mezcla de especias que realza su sabor. ¡El acompañamiento perfecto para disfrutar en cada bocado!",
+   "c": "Comida rápida",
+   "p": 35,
+   "siempre": true,
+   "temporada": true,
+   "img": "fotos/papas-gajo-mxp43upv.jpg"
   }
  ],
  "programacion": {
