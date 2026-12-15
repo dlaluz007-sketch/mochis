@@ -236,6 +236,15 @@
    "siempre": true,
    "temporada": true,
    "img": "fotos/alitas-mxp46eqr.jpg"
+  },
+  {
+   "id": "pizza-vx9f",
+   "n": "Pizza",
+   "d": "Deliciosas pizzas caseras, preparadas con una rica combinación de salsa de tomate, queso derretido y una masa doradita y esponjosa. Disponibles en tres irresistibles sabores: Pepperoni, Hawaiana y Jamón. ¡Hechas con mucho sabor para conquistar tu antojo en cada rebanada!",
+   "c": "Comida rápida",
+   "siempre": true,
+   "temporada": true,
+   "img": "fotos/pizza-mxpbvx9f.jpg"
   }
  ],
  "programacion": {
