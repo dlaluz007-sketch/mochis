@@ -206,6 +206,16 @@
    "img": "fotos/ensalada-aslancito.jpg",
    "c": "Tortas y ensaladas",
    "siempre": true
+  },
+  {
+   "id": "banderillas-w5rx",
+   "n": "Banderillas",
+   "d": "Deliciosa salchicha de pollo, envuelta en una cubierta doradita y crujiente, ¡Una combinación de sabor ligeramente dulce y textura crujiente que te encantará desde el primer bocado! Acompañada de Papas",
+   "c": "Comida rápida",
+   "p": 35,
+   "siempre": true,
+   "temporada": true,
+   "img": "fotos/banderillas-mxp3w5rx.jpg"
   }
  ],
  "programacion": {},
