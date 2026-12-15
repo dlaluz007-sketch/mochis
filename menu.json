@@ -218,7 +218,36 @@
    "img": "fotos/banderillas-mxp3w5rx.jpg"
   }
  ],
- "programacion": {},
+ "programacion": {
+  "2026-12-16": [
+   "budin",
+   "panque-de-naranja",
+   "panque-de-vainilla",
+   "panque-de-chocolate",
+   "donas",
+   "roles-de-canela",
+   "jerez-con-rompope",
+   "jerez",
+   "rompope",
+   "fresa",
+   "uva",
+   "mora-azul",
+   "durazno-con-pulpa",
+   "mazapan",
+   "chocolate",
+   "mosaico",
+   "flan",
+   "torta-de-salchicha",
+   "torta-de-pastor",
+   "torta-arabe",
+   "pambazo",
+   "mochi-sandwich",
+   "sandwich-chenchito",
+   "ensalada-rusa",
+   "ensalada-aslancito",
+   "banderillas-w5rx"
+  ]
+ },
  "historia": {
   "titulo": "Nuestra historia",
   "historia": "Mochis nació del cariño por el buen café, los panecillos recién hechos y, por supuesto, de tres michis: Aslan, Mochi y Chencho.\n\nEste es un texto de ejemplo. Entra al panel de administración, a «Historia y redes», y cuenta aquí cómo empezó todo, por qué surgió Mochis y de dónde viene su nombre.",
