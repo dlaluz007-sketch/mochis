@@ -244,7 +244,8 @@
    "c": "Comida rápida",
    "siempre": true,
    "temporada": true,
-   "img": "fotos/pizza-mxpbvx9f.jpg"
+   "img": "fotos/pizza-mxpbvx9f.jpg",
+   "p": 100
   }
  ],
  "programacion": {
@@ -276,8 +277,7 @@
    "ensalada-aslancito",
    "banderillas-w5rx",
    "papas-gajo-3upv",
-   "alitas-6eqr",
-   "pizza-vx9f"
+   "alitas-6eqr"
   ]
  },
  "historia": {
