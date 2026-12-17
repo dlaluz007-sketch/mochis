@@ -89,6 +89,11 @@ details.cli summary{cursor:pointer;font-weight:700}.cli .num{white-space:nowrap}
 pre.burbuja{font:inherit}
 #pNav{display:flex;gap:.5rem;flex-wrap:wrap}
 #pNav button[aria-pressed=true]{background:var(--brown);color:#fff}
+.errtxt{color:#b3261e;font-weight:700;min-height:1.2em;margin:.5rem 0 0}
+#pNav button[data-pt]{flex:1 1 auto}
+.nota{color:var(--muted);font-size:.85rem}
+.cli .pm{display:grid;grid-template-columns:90px 130px 1fr auto;gap:.4rem;margin-top:.4rem}
+@media(max-width:560px){.cli .pm{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -170,37 +175,53 @@ pre.burbuja{font:inherit}
     </div>
   </section>
   <section id="vPed" hidden>
-    <div class="card">
-      <nav id="pNav"><button type="button" data-pt="reg" aria-pressed="true">📝 Registrar pedido</button><button type="button" data-pt="cta" aria-pressed="false">📒 Cuentas de clientes</button></nav>
-      <p class="muted">🔒 Estos pedidos se guardan solo en este navegador (no se suben a GitHub, para cuidar los datos de tus clientes). Descarga el Excel o el respaldo seguido.</p>
+    <div class="card" id="pLogin" hidden>
+      <h2>🔐 Entrar a la libreta en línea</h2>
+      <p class="muted">Tus pedidos viven en Supabase y se sincronizan en todos tus dispositivos. Entra con el usuario que creaste en Supabase → Authentication → Users (no es la contraseña de la base de datos).</p>
+      <div id="pKeyRow" hidden><label for="sbKey">Clave pública de Supabase (anon / publishable)</label><input id="sbKey" placeholder="eyJ…  o  sb_publishable_…" autocomplete="off"></div>
+      <label for="sbMail">Correo</label><input id="sbMail" type="email" autocomplete="username">
+      <label for="sbPass">Contraseña</label><input id="sbPass" type="password" autocomplete="current-password">
+      <div class="row" style="margin-top:.8rem"><button class="pri" id="sbEntrar" type="button">Entrar</button></div>
+      <p class="errtxt" id="sbErr" role="alert"></p>
     </div>
-    <div id="pReg">
+    <div id="pApp" hidden>
       <div class="card">
-        <h2 id="pTit">Nuevo pedido</h2>
-        <div class="g2"><div><label for="pFecha">Fecha del pedido</label><input type="date" id="pFecha"></div><div><label for="pNom">Nombre de la persona</label><input id="pNom" list="dlNom" maxlength="80" autocomplete="off"></div></div>
-        <div class="g2"><div><label for="pDep">Dependencia</label><input id="pDep" list="dlDep" maxlength="80" autocomplete="off"></div><div><label for="pDpto">Departamento</label><input id="pDpto" list="dlDpto" maxlength="80" autocomplete="off"></div></div>
-        <datalist id="dlNom"></datalist><datalist id="dlDep"></datalist><datalist id="dlDpto"></datalist>
-        <label>Productos que pidió (elige de la lista; agrega los que haga falta)</label>
-        <div id="pLineas"></div><button class="sm" id="pAddLin" type="button">+ Agregar otro producto</button>
-        <p class="tot" id="pTotal"></p>
-        <label class="ck"><input type="checkbox" id="pPag"> Ya pagó</label>
-        <div class="row" style="margin-top:.8rem"><button class="pri" id="pGuardar" type="button">💾 Guardar pedido</button><button id="pCancelar" type="button" hidden>Cancelar edición</button></div>
+        <nav id="pNav"><button type="button" data-pt="reg" aria-pressed="true">📝 Registrar</button><button type="button" data-pt="dia" aria-pressed="false">📦 Pedidos del día</button><button type="button" data-pt="cta" aria-pressed="false">📒 Cuentas</button></nav>
+        <div class="row" style="margin-top:.6rem"><span class="muted" id="pEstado"></span><button class="sm" id="pRef" type="button">🔄 Actualizar</button><button class="sm" id="pSalir" type="button">Salir</button></div>
+        <div class="row" style="margin-top:.4rem"><button class="sm" id="pMig" type="button" hidden></button></div>
       </div>
-      <div class="card">
-        <h2 id="pDiaTit">Pedidos del día</h2><div id="pLista"></div>
-        <div class="row" style="margin-top:.8rem"><button class="sm" id="pXlsDia" type="button">⬇ Excel de este día</button><button class="sm" id="pXlsTodo" type="button">⬇ Excel de todo</button><button class="sm" id="pResp" type="button">💾 Respaldo</button><button class="sm" id="pRest" type="button">↥ Restaurar respaldo</button><input type="file" id="pRestIn" accept="application/json" hidden></div>
+      <div id="pReg">
+        <div class="card">
+          <h2 id="pTit">Nuevo pedido</h2>
+          <div class="g2"><div><label for="pFecha">Fecha del pedido</label><input type="date" id="pFecha"></div><div><label for="pNom">Nombre de la persona</label><input id="pNom" list="dlNom" maxlength="80" autocomplete="off"></div></div>
+          <div class="g2"><div><label for="pDep">Dependencia</label><input id="pDep" list="dlDep" maxlength="80" autocomplete="off"></div><div><label for="pDpto">Departamento</label><input id="pDpto" list="dlDpto" maxlength="80" autocomplete="off"></div></div>
+          <datalist id="dlNom"></datalist><datalist id="dlDep"></datalist><datalist id="dlDpto"></datalist>
+          <label>Productos que pidió (elige de la lista; agrega los que haga falta)</label>
+          <div id="pLineas"></div><button class="sm" id="pAddLin" type="button">+ Agregar otro producto</button>
+          <p class="tot" id="pTotal"></p>
+          <label for="pNota">Nota (ubicación, hora de entrega, detalles…)</label><input id="pNota" maxlength="200">
+          <label class="ck" id="pPagRow"><input type="checkbox" id="pPag"> Ya pagó (registra el pago por el total)</label>
+          <div class="row" style="margin-top:.8rem"><button class="pri" id="pGuardar" type="button">💾 Guardar pedido</button><button id="pCancelar" type="button" hidden>Cancelar edición</button></div>
+        </div>
       </div>
-    </div>
-    <div id="pCta" hidden>
-      <div class="card">
-        <h2>Consultar la cuenta de un cliente</h2>
-        <label for="cBus">Buscar por nombre, apellido, dependencia o departamento</label><input id="cBus" placeholder="Ej.: lópez, recursos humanos…" autocomplete="off">
-        <div class="g2"><div><label for="cRango">Periodo</label><select id="cRango"><option value="sem">Esta semana</option><option value="qui">Esta quincena</option><option value="mes" selected>Este mes</option><option value="2m">Últimos 2 meses</option><option value="per">Personalizado</option><option value="todo">Todo</option></select></div>
-          <div id="cPer" hidden><label for="cDes">Desde / hasta</label><div class="row"><input type="date" id="cDes"><input type="date" id="cHas"></div></div></div>
-        <label class="ck"><input type="checkbox" id="cPend"> Solo lo que se debe</label>
+      <div id="pDia" hidden>
+        <div class="card">
+          <div class="row"><div><label for="dFecha">Pedidos del día</label><input type="date" id="dFecha"></div><button class="sm" id="dHoy" type="button">Hoy</button><button class="sm" id="dMan" type="button">Mañana</button></div>
+        </div>
+        <div class="card"><h2 id="dTit">Para elaborar</h2><div id="dRes"></div>
+          <div class="row" style="margin-top:.8rem"><button class="sm" id="dCopiar" type="button">📋 Copiar lista</button><button class="sm" id="dXls" type="button">⬇ Excel de este día</button></div></div>
       </div>
-      <div id="cRes"></div>
-      <div class="row"><button class="sm" id="cXls" type="button">⬇ Excel de esta consulta</button></div>
+      <div id="pCta" hidden>
+        <div class="card">
+          <h2>Consultar la cuenta de un cliente</h2>
+          <label for="cBus">Buscar por nombre, apellido, dependencia o departamento</label><input id="cBus" placeholder="Ej.: lópez, recursos humanos…" autocomplete="off">
+          <div class="g2"><div><label for="cRango">Periodo</label><select id="cRango"><option value="sem">Esta semana</option><option value="qui">Esta quincena</option><option value="mes" selected>Este mes</option><option value="2m">Últimos 2 meses</option><option value="per">Personalizado</option><option value="todo">Todo</option></select></div>
+            <div id="cPer" hidden><label for="cDes">Desde / hasta</label><div class="row"><input type="date" id="cDes"><input type="date" id="cHas"></div></div></div>
+          <label class="ck"><input type="checkbox" id="cPend"> Solo quienes deben</label>
+        </div>
+        <div id="cRes"></div>
+        <div class="row"><button class="sm" id="cXls" type="button">⬇ Excel de esta consulta</button><button class="sm" id="cXlsTodo" type="button">⬇ Excel de todo</button></div>
+      </div>
     </div>
   </section>
   <section id="vCat" hidden><div class="card" id="catBox"></div></section>
@@ -449,19 +470,77 @@ $("bBorrar").onclick = async () => {
   $("dProd").close(); setDirty(true); pintarTodo(); await publicar();
 };
 
-/* ---------- Pedidos manuales (WhatsApp) ---------- */
+/* ---------- Pedidos manuales en línea (Supabase) ---------- */
 (function () {
-  const KEY = "mochisPedidos", KP = "mochisProductos", KPR = "mochisPrecios";
+  const SB = { url: "https://hoxjksymgtohqdvvsxnd.supabase.co", key: "sb_publishable_zK1mVDPKsnGSzl38Cd4p8g_Rjc9mP5S" };   // la clave pública (anon/publishable) se puede pegar aquí o en la pantalla de entrada
+  const KP = "mochisProductos", KPR = "mochisPrecios", KS = "mochisSB", KK = "mochisSBkey", KLOC = "mochisPedidos";
+  const DIAS_ES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const lee = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
-  const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { msg("No pude guardar en este navegador (¿modo privado o sin espacio?). Descarga un respaldo.", true); return false; } };
-  let P = lee(KEY, []), editId = null;
+  const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let ses = lee(KS, null), PED = [], PAG = [], editPid = null, editIds = [], CS = [], RG = [];
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   const $m = n => (Math.round(n * 100) / 100).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
   const fd = f => new Date(f + "T12:00").toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  const r2 = n => Math.round(n * 100) / 100;
   const total = o => o.lineas.reduce((s, l) => s + l.cant * l.precio, 0);
-  const clave = o => [o.nombre, o.dependencia, o.departamento].map(norm).join("|");
   const prods = () => (D && D.productos.length) ? D.productos.map(p => ({ n: p.n, c: p.c || "Otros", p: p.p })) : lee(KP, []);
   const ub = o => [o.dependencia, o.departamento].filter(Boolean).join(" · ");
+  const apiKey = () => SB.key || localStorage.getItem(KK) || "";
+
+  /* ----- Sesión y llamadas a Supabase (sin librerías) ----- */
+  async function tokenReq(tipo, cuerpo) {
+    const r = await fetch(`${SB.url}/auth/v1/token?grant_type=${tipo}`, { method: "POST", headers: { apikey: apiKey(), "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(tipo === "password" ? "No pude entrar. Revisa el correo, la contraseña y la clave pública." : "La sesión venció. Entra de nuevo.");
+    return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: (j.user && j.user.email) || (ses && ses.email) || "" };
+  }
+  async function sesionOk() {
+    if (!ses) throw new Error("Entra primero con tu correo y contraseña.");
+    if (ses.expires_at - 60 < Date.now() / 1000) { try { ses = await tokenReq("refresh_token", { refresh_token: ses.refresh_token }); guarda(KS, ses); } catch (e) { salir(); throw e; } }
+  }
+  async function sb(ruta, o) {
+    o = o || {}; await sesionOk();
+    const r = await fetch(`${SB.url}/rest/v1/${ruta}`, { method: o.method || "GET", headers: Object.assign({ apikey: apiKey(), Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" }, o.headers || {}), body: o.body ? JSON.stringify(o.body) : undefined });
+    if (r.status === 401) { salir(); throw new Error("Tu sesión venció. Entra de nuevo."); }
+    if (!r.ok) { let t = ""; try { const j = await r.json(); t = j.message || j.hint || ""; } catch (e) {} throw new Error(t || "Error " + r.status + " de Supabase"); }
+    if (r.status === 204) return null;
+    const tx = await r.text(); return tx ? JSON.parse(tx) : null;
+  }
+  async function pagina(tabla) { let out = [], from = 0; for (;;) { const l = (await sb(`${tabla}?select=*&order=fecha.asc,id.asc&limit=1000&offset=${from}`)) || []; out = out.concat(l); if (l.length < 1000) return out; from += 1000; } }
+  function mostrar() {
+    const dentro = !!ses; $("pLogin").hidden = dentro; $("pApp").hidden = !dentro; $("pKeyRow").hidden = !!apiKey();
+    $("pEstado").textContent = dentro ? "Sesión: " + (ses.email || "") : "";
+    if (dentro) { migrarBoton(); cargar(); }
+  }
+  function salir() { ses = null; try { localStorage.removeItem(KS); } catch (e) {} PED = []; PAG = []; if (!$("vPed").hidden) mostrar(); }
+  $("sbEntrar").onclick = async () => {
+    $("sbErr").textContent = ""; const k = $("sbKey").value.trim(); if (k) try { localStorage.setItem(KK, k); } catch (e) {}
+    if (!apiKey()) return $("sbErr").textContent = "Pega la clave pública (anon / publishable) de tu proyecto de Supabase.";
+    try { ses = await tokenReq("password", { email: $("sbMail").value.trim(), password: $("sbPass").value }); guarda(KS, ses); $("sbPass").value = ""; mostrar(); }
+    catch (e) { $("sbErr").textContent = e.message; }
+  };
+  $("sbPass").addEventListener("keydown", e => { if (e.key === "Enter") $("sbEntrar").click(); });
+  $("pSalir").onclick = salir;
+  async function cargar(silencioso) {
+    if (!ses) return;
+    try { [PED, PAG] = await Promise.all([pagina("pedidos"), pagina("pagos")]); $("pEstado").textContent = "Sincronizado " + new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }) + " · " + (ses.email || ""); listas(); pintarDia(); consulta(); }
+    catch (e) { if (!silencioso) msg(e.message, true); if (ses) $("pEstado").textContent = "Sin conexión: " + e.message; }
+  }
+  $("pRef").onclick = () => cargar();
+  setInterval(() => { if (ses && !$("vPed").hidden && !document.hidden) cargar(true); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && ses && !$("vPed").hidden) cargar(true); });
+
+  /* ----- Pedidos como grupos de filas ----- */
+  function ordenes(rows) {
+    const m = new Map();
+    rows.forEach(r => {
+      const k = r.pedido_id || `${r.fecha}|${norm(r.cliente)}|${norm(r.dependencia)}|${norm(r.departamento)}`; let o = m.get(k);
+      if (!o) { o = { k, pid: r.pedido_id || null, fecha: r.fecha, nombre: r.cliente, dependencia: r.dependencia || "", departamento: r.departamento || "", nota: "", lineas: [], ids: [] }; m.set(k, o); }
+      o.lineas.push({ producto: r.producto, cant: +r.cantidad, precio: +r.precio_unitario }); o.ids.push(r.id); if (r.nota && !o.nota) o.nota = r.nota;
+    });
+    return [...m.values()];
+  }
+  const fila = (pid, fecha, nombre, dep, dpto, nota, l) => ({ fecha, dia: DIAS_ES[new Date(fecha + "T12:00").getDay()], cliente: nombre, dependencia: dep || null, departamento: dpto || null, producto: l.producto, cantidad: l.cant, precio_unitario: l.precio, importe: r2(l.cant * l.precio), nota: nota || null, pedido_id: pid });
 
   /* ----- Excel (.xlsx) sin librerías ----- */
   const T = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -481,7 +560,7 @@ $("bBorrar").onclick = async () => {
   }
   const xe = s => String(s).replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
   const colL = n => { let s = ""; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
-  function hoja(rows, anchos) {   // celda: texto | número | {m: dinero}
+  function hoja(rows, anchos) {
     let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>' + anchos.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("") + "</cols><sheetData>";
     rows.forEach((r, ri) => { x += `<row r="${ri + 1}">`; r.forEach((v, ci) => { const ref = colL(ci) + (ri + 1);
       if (v && typeof v === "object") x += `<c r="${ref}" s="2"><v>${v.m}</v></c>`;
@@ -501,15 +580,14 @@ $("bBorrar").onclick = async () => {
     return zip(f);
   }
   function bajar(blob, nombre) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
-  function exportar(ords, nombre) {
-    if (!ords.length) return msg("No hay pedidos para exportar.", true);
-    ords = ords.slice().sort((a, b) => a.fecha.localeCompare(b.fecha) || a.nombre.localeCompare(b.nombre));
-    const det = [["Fecha", "Nombre", "Dependencia", "Departamento", "Producto", "Cantidad", "Precio unitario", "Importe", "Pagado"]], cli = {};
-    ords.forEach(o => { o.lineas.forEach(l => det.push([o.fecha, o.nombre, o.dependencia || "", o.departamento || "", l.producto, l.cant, { m: l.precio }, { m: l.cant * l.precio }, o.pagado ? "Sí" : "No"]));
-      const c = cli[clave(o)] ||= { n: o.nombre, d: o.dependencia || "", p: o.departamento || "", ped: 0, t: 0, pg: 0 }; c.ped++; c.t += total(o); if (o.pagado) c.pg += total(o); });
-    const res = [["Nombre", "Dependencia", "Departamento", "Pedidos", "Total", "Pagado", "Debe"]];
-    Object.values(cli).sort((a, b) => (b.t - b.pg) - (a.t - a.pg)).forEach(c => res.push([c.n, c.d, c.p, c.ped, { m: c.t }, { m: c.pg }, { m: c.t - c.pg }]));
-    bajar(xlsx([{ n: "Pedidos", rows: det, w: [12, 26, 26, 22, 28, 10, 14, 12, 9] }, { n: "Resumen por cliente", rows: res, w: [26, 26, 22, 9, 12, 12, 12] }]), nombre);
+  function exportar(rows, pagos, nombre) {
+    if (!rows.length && !pagos.length) return msg("No hay datos para exportar.", true);
+    rows = rows.slice().sort((a, b) => a.fecha.localeCompare(b.fecha) || String(a.cliente).localeCompare(b.cliente));
+    const det = [["Fecha", "Día", "Cliente", "Dependencia", "Departamento", "Producto", "Cantidad", "Precio unitario", "Importe", "Nota"]], cli = {};
+    rows.forEach(r => { const imp = r2(r.cantidad * r.precio_unitario); det.push([r.fecha, r.dia || "", r.cliente, r.dependencia || "", r.departamento || "", r.producto, +r.cantidad, { m: +r.precio_unitario }, { m: imp }, r.nota || ""]); const c = cli[norm(r.cliente)] ||= { n: r.cliente, u: new Set(), t: 0, p: 0 }; c.t += imp; if (r.dependencia) c.u.add(r.dependencia); });
+    const pg = [["Fecha", "Cliente", "Monto", "Nota"]]; pagos.slice().sort((a, b) => a.fecha.localeCompare(b.fecha)).forEach(p => { pg.push([p.fecha, p.cliente, { m: +p.monto }, p.nota || ""]); (cli[norm(p.cliente)] ||= { n: p.cliente, u: new Set(), t: 0, p: 0 }).p += +p.monto; });
+    const res = [["Cliente", "Dependencia(s)", "Consumo", "Pagos", "Saldo"]]; Object.values(cli).sort((a, b) => (b.t - b.p) - (a.t - a.p)).forEach(c => res.push([c.n, [...c.u].join(", "), { m: c.t }, { m: c.p }, { m: c.t - c.p }]));
+    bajar(xlsx([{ n: "Pedidos", rows: det, w: [12, 11, 26, 26, 22, 28, 10, 14, 12, 30] }, { n: "Pagos", rows: pg, w: [12, 26, 12, 30] }, { n: "Resumen por cliente", rows: res, w: [26, 30, 12, 12, 12] }]), nombre);
     msg("Excel descargado ✓");
   }
 
@@ -527,113 +605,144 @@ $("bBorrar").onclick = async () => {
     $("pTotal").textContent = "Total del pedido: " + $m(t);
   }
   $("pLineas").addEventListener("change", e => {
-    const d = e.target.closest(".lin"); if (!d) return;
-    if (e.target.classList.contains("lp")) {
-      const v = e.target.value, lo = d.querySelector(".lo"), pr = d.querySelector(".lr"); lo.hidden = v !== "__otro";
-      if (v && v !== "__otro" && pr.value === "") { const p = prods().find(x => x.n === v), ult = lee(KPR, {})[v]; const pv = ult ?? (p && p.p != null && !isNaN(+p.p) ? +p.p : ""); if (pv !== "") pr.value = pv; }
-      calc();
-    }
+    const d = e.target.closest(".lin"); if (!d || !e.target.classList.contains("lp")) return;
+    const v = e.target.value, pr = d.querySelector(".lr"); d.querySelector(".lo").hidden = v !== "__otro";
+    if (v && v !== "__otro" && pr.value === "") { const p = prods().find(x => x.n === v), ult = lee(KPR, {})[v], pv = ult ?? (p && p.p != null && !isNaN(+p.p) ? +p.p : ""); if (pv !== "") pr.value = pv; }
+    calc();
   });
   $("pLineas").addEventListener("input", calc);
   $("pLineas").addEventListener("click", e => { if (e.target.classList.contains("lx")) { e.target.closest(".lin").remove(); if (!document.querySelector("#pLineas .lin")) pintarLineas(); calc(); } });
-  $("pAddLin").onclick = () => { $("pLineas").insertAdjacentHTML("beforeend", lineaHtml()); };
+  $("pAddLin").onclick = () => $("pLineas").insertAdjacentHTML("beforeend", lineaHtml());
   function listas() {
-    const u = k => [...new Set(P.map(o => o[k]).filter(Boolean))].sort();
-    $("dlNom").innerHTML = u("nombre").map(v => `<option value="${esc(v)}">`).join(""); $("dlDep").innerHTML = u("dependencia").map(v => `<option value="${esc(v)}">`).join(""); $("dlDpto").innerHTML = u("departamento").map(v => `<option value="${esc(v)}">`).join("");
+    const u = k => [...new Set(PED.map(o => o[k]).filter(Boolean))].sort();
+    $("dlNom").innerHTML = u("cliente").map(v => `<option value="${esc(v)}">`).join(""); $("dlDep").innerHTML = u("dependencia").map(v => `<option value="${esc(v)}">`).join(""); $("dlDpto").innerHTML = u("departamento").map(v => `<option value="${esc(v)}">`).join("");
   }
-  function limpiar() { editId = null; ["pNom", "pDep", "pDpto"].forEach(i => $(i).value = ""); $("pPag").checked = false; $("pTit").textContent = "Nuevo pedido"; $("pCancelar").hidden = true; pintarLineas(); }
-  function guardarPedido() {
+  function limpiar() { editPid = null; editIds = []; ["pNom", "pDep", "pDpto", "pNota"].forEach(i => $(i).value = ""); $("pPag").checked = false; $("pPagRow").hidden = false; $("pTit").textContent = "Nuevo pedido"; $("pCancelar").hidden = true; pintarLineas(); }
+  $("pNom").addEventListener("change", () => {   // al elegir un cliente conocido, se completa su dependencia y departamento
+    if ($("pDep").value || $("pDpto").value) return; const u = [...PED].reverse().find(r => norm(r.cliente) === norm($("pNom").value));
+    if (u) { $("pDep").value = u.dependencia || ""; $("pDpto").value = u.departamento || ""; }
+  });
+  async function guardarPedido() {
     const nombre = $("pNom").value.trim(), fecha = $("pFecha").value;
     if (!nombre) return msg("Escribe el nombre de la persona.", true);
     if (!fecha) return msg("Elige la fecha del pedido.", true);
     const ls = lineasRaw().filter(l => l.producto || l.precio != null);
     if (!ls.length) return msg("Agrega al menos un producto.", true);
     for (const l of ls) { if (!l.producto) return msg("Falta elegir el producto de una línea.", true); if (!(l.cant >= 1)) return msg(`Revisa la cantidad de «${l.producto}».`, true); if (l.precio == null || l.precio < 0) return msg(`Falta el precio de «${l.producto}».`, true); }
-    const o = { id: editId || Date.now().toString(36) + Math.random().toString(36).slice(2, 5), fecha, nombre, dependencia: $("pDep").value.trim(), departamento: $("pDpto").value.trim(), lineas: ls, pagado: $("pPag").checked };
-    const i = P.findIndex(x => x.id === o.id); const copia = P.slice(); if (i >= 0) copia[i] = o; else copia.push(o);
-    if (!guarda(KEY, copia)) return; P = copia;
-    const pr = lee(KPR, {}); ls.forEach(l => pr[l.producto] = l.precio); guarda(KPR, pr);
-    const eraEdicion = !!editId; limpiar(); listas(); pintarDia(); msg(eraEdicion ? "Pedido actualizado ✓" : `Pedido guardado ✓ (${P.filter(x => x.fecha === fecha).length} del día)`); $("pNom").focus();
+    const pid = editPid || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dep = $("pDep").value.trim(), dpto = $("pDpto").value.trim(), nota = $("pNota").value.trim();
+    $("pGuardar").disabled = true;
+    try {
+      await sb("pedidos", { method: "POST", body: ls.map(l => fila(pid, fecha, nombre, dep, dpto, nota, l)), headers: { Prefer: "return=minimal" } });
+      if (editIds.length) await sb(`pedidos?id=in.(${editIds.join(",")})`, { method: "DELETE" });
+      if (!editPid && $("pPag").checked) await sb("pagos", { method: "POST", body: [{ fecha, cliente: nombre, monto: r2(ls.reduce((s, l) => s + l.cant * l.precio, 0)), nota: "Pagado al pedir" }], headers: { Prefer: "return=minimal" } });
+      const pr = lee(KPR, {}); ls.forEach(l => pr[l.producto] = l.precio); guarda(KPR, pr);
+      const edit = !!editPid; limpiar(); await cargar(); msg(edit ? "Pedido actualizado ✓" : "Pedido guardado en la nube ✓"); $("pNom").focus();
+    } catch (e) { msg("No se guardó: " + e.message, true); }
+    $("pGuardar").disabled = false;
   }
   $("pGuardar").onclick = guardarPedido; $("pCancelar").onclick = limpiar;
-  function cargar(o) {
-    editId = o.id; $("pFecha").value = o.fecha; $("pNom").value = o.nombre; $("pDep").value = o.dependencia || ""; $("pDpto").value = o.departamento || ""; $("pPag").checked = !!o.pagado;
-    $("pTit").textContent = "Editando pedido de " + o.nombre; $("pCancelar").hidden = false; pintarLineas(o.lineas); pestana("reg"); pintarDia(); scrollTo({ top: $("vPed").offsetTop, behavior: "smooth" });
+  function cargarEdicion(o) {
+    editPid = o.pid || ("L" + Date.now().toString(36)); editIds = o.ids.slice(); $("pFecha").value = o.fecha; $("pNom").value = o.nombre; $("pDep").value = o.dependencia; $("pDpto").value = o.departamento; $("pNota").value = o.nota;
+    $("pPag").checked = false; $("pPagRow").hidden = true; $("pTit").textContent = "Editando pedido de " + o.nombre; $("pCancelar").hidden = false; pintarLineas(o.lineas); pestana("reg"); scrollTo({ top: $("vPed").offsetTop, behavior: "smooth" });
+  }
+  async function borrarPedido(o) { if (!confirm(`¿Borrar el pedido de ${o.nombre} (${$m(total(o))})?`)) return; try { await sb(`pedidos?id=in.(${o.ids.join(",")})`, { method: "DELETE" }); await cargar(); msg("Pedido borrado"); } catch (e) { msg(e.message, true); } }
+
+  /* ----- Pedidos del día (para elaborar) ----- */
+  const filtroDia = () => ordenes(PED.filter(r => r.fecha === $("dFecha").value)).sort((a, b) => a.nombre.localeCompare(b.nombre));
+  function textoDia() {
+    const os = filtroDia(), f = $("dFecha").value, prod = {}; os.forEach(o => o.lineas.forEach(l => prod[l.producto] = (prod[l.producto] || 0) + l.cant));
+    let t = `🐾 Pedidos del ${fd(f)}\n\nPARA ELABORAR\n` + Object.entries(prod).sort((a, b) => b[1] - a[1]).map(([p, c]) => `• ${c} × ${p}`).join("\n") + "\n\nPOR PERSONA\n";
+    os.forEach(o => { t += `\n— ${o.nombre}${ub(o) ? " · " + ub(o) : ""}\n` + o.lineas.map(l => `   ${l.cant} × ${l.producto} (${$m(l.precio)}) = ${$m(l.cant * l.precio)}`).join("\n") + `\n   Total: ${$m(total(o))}${o.nota ? "\n   Nota: " + o.nota : ""}\n`; });
+    return t + `\nTotal del día: ${$m(os.reduce((s, o) => s + total(o), 0))}`;
   }
   function pintarDia() {
-    const f = $("pFecha").value, os = P.filter(o => o.fecha === f);
-    $("pDiaTit").textContent = f ? `Pedidos del ${fd(f)} (${os.length})` : "Pedidos del día";
-    $("pLista").innerHTML = (os.length ? os.map(o => `<div class="ped"><b>${esc(o.nombre)}</b> <small>${esc(ub(o))}</small> <span class="pg ${o.pagado ? "" : "no"}">${o.pagado ? "Pagado" : "Debe"}</span><br>${o.lineas.map(l => `${l.cant} × ${esc(l.producto)} (${$m(l.precio)})`).join(" · ")} — <b>${$m(total(o))}</b>
-      <div class="acc" style="display:flex;gap:.4rem;margin-top:.3rem"><button class="sm" data-ed="${o.id}" type="button">Editar</button><button class="sm" data-del="${o.id}" type="button">Borrar</button></div></div>`).join("") + `<p class="tot">Total del día: ${$m(os.reduce((s, o) => s + total(o), 0))}</p>` : '<p class="muted">Todavía no hay pedidos en esta fecha.</p>');
+    const os = filtroDia(), f = $("dFecha").value, prod = {}; let piezas = 0;
+    os.forEach(o => o.lineas.forEach(l => { const p = prod[l.producto] ||= { c: 0, t: 0 }; p.c += l.cant; p.t += l.cant * l.precio; piezas += l.cant; }));
+    $("dTit").textContent = f ? `Para elaborar · ${fd(f)}` : "Para elaborar";
+    $("dRes").innerHTML = os.length ? `<p><b>${os.length}</b> pedido(s) · <b>${piezas}</b> pieza(s) · <b>${$m(os.reduce((s, o) => s + total(o), 0))}</b></p>
+      <h3>Total por producto</h3>${Object.entries(prod).sort((a, b) => b[1].c - a[1].c).map(([p, v]) => `<div class="ped"><b>${v.c} ×</b> ${esc(p)} <span class="nota">(${$m(v.t)})</span></div>`).join("")}
+      <h3>Por persona</h3>${os.map(o => `<div class="ped"><b>${esc(o.nombre)}</b> <small>${esc(ub(o))}</small><br>${o.lineas.map(l => `${l.cant} × ${esc(l.producto)} (${$m(l.precio)}) = ${$m(l.cant * l.precio)}`).join("<br>")}<br><b>${$m(total(o))}</b>${o.nota ? `<br><span class="nota">📝 ${esc(o.nota)}</span>` : ""}
+      <div class="acc" style="display:flex;gap:.4rem;margin-top:.3rem"><button class="sm" data-ed="${esc(o.k)}" type="button">Editar</button><button class="sm" data-del="${esc(o.k)}" type="button">Borrar</button></div></div>`).join("")}` : '<p class="muted">No hay pedidos en esta fecha.</p>';
   }
-  $("pFecha").onchange = pintarDia;
-  $("pLista").addEventListener("click", e => { const t = e.target; if (t.dataset.ed) cargar(P.find(o => o.id === t.dataset.ed)); if (t.dataset.del && confirm("¿Borrar este pedido?")) { P = P.filter(o => o.id !== t.dataset.del); guarda(KEY, P); listas(); pintarDia(); } });
-  $("pXlsDia").onclick = () => exportar(P.filter(o => o.fecha === $("pFecha").value), `pedidos-${$("pFecha").value}.xlsx`);
-  $("pXlsTodo").onclick = () => exportar(P, `pedidos-mochis-${iso(new Date())}.xlsx`);
-  $("pResp").onclick = () => { bajar(new Blob([JSON.stringify({ version: 1, pedidos: P, precios: lee(KPR, {}) }, null, 1)], { type: "application/json" }), `respaldo-pedidos-${iso(new Date())}.json`); msg("Respaldo descargado ✓"); };
-  $("pRest").onclick = () => $("pRestIn").click();
-  $("pRestIn").onchange = async e => {
-    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-    try {
-      const j = JSON.parse(await f.text()); const nuevos = (j.pedidos || []).filter(o => o && o.id && o.fecha && o.nombre && Array.isArray(o.lineas));
-      const ids = new Set(P.map(o => o.id)), add = nuevos.filter(o => !ids.has(o.id));
-      if (!confirm(`El respaldo trae ${nuevos.length} pedido(s); ${add.length} no están aquí y se agregarán. ¿Continuar?`)) return;
-      const copia = P.concat(add); if (guarda(KEY, copia)) { P = copia; if (j.precios) guarda(KPR, Object.assign(lee(KPR, {}), j.precios)); listas(); pintarDia(); consulta(); msg(`Respaldo restaurado: ${add.length} pedido(s) agregados.`); }
-    } catch (err) { msg("Ese archivo no es un respaldo válido.", true); }
-  };
+  $("dFecha").onchange = pintarDia;
+  $("dHoy").onclick = () => { $("dFecha").value = iso(new Date()); pintarDia(); };
+  $("dMan").onclick = () => { const d = new Date(); d.setDate(d.getDate() + 1); $("dFecha").value = iso(d); pintarDia(); };
+  $("dRes").addEventListener("click", e => { const t = e.target, o = t.dataset.ed || t.dataset.del ? filtroDia().find(x => x.k === (t.dataset.ed || t.dataset.del)) : null; if (!o) return; if (t.dataset.ed) cargarEdicion(o); else borrarPedido(o); });
+  $("dCopiar").onclick = () => navigator.clipboard.writeText(textoDia()).then(() => msg("Lista copiada ✓"), () => msg("No pude copiar.", true));
+  $("dXls").onclick = () => exportar(PED.filter(r => r.fecha === $("dFecha").value), [], `pedidos-${$("dFecha").value}.xlsx`);
 
   /* ----- Cuentas de clientes ----- */
   function rango() {
-    const r = $("cRango").value, h = new Date(), ymd = d => iso(d), y = h.getFullYear(), m = h.getMonth();
-    if (r === "sem") { const s = new Date(h); s.setDate(h.getDate() - ((h.getDay() + 6) % 7)); const e = new Date(s); e.setDate(s.getDate() + 6); return [ymd(s), ymd(e)]; }
-    if (r === "qui") return h.getDate() <= 15 ? [ymd(new Date(y, m, 1)), ymd(new Date(y, m, 15))] : [ymd(new Date(y, m, 16)), ymd(new Date(y, m + 1, 0))];
-    if (r === "mes") return [ymd(new Date(y, m, 1)), ymd(new Date(y, m + 1, 0))];
-    if (r === "2m") return [ymd(new Date(y, m - 1, 1)), ymd(new Date(y, m + 1, 0))];
+    const r = $("cRango").value, h = new Date(), y = h.getFullYear(), m = h.getMonth();
+    if (r === "sem") { const s = new Date(h); s.setDate(h.getDate() - ((h.getDay() + 6) % 7)); const e = new Date(s); e.setDate(s.getDate() + 6); return [iso(s), iso(e)]; }
+    if (r === "qui") return h.getDate() <= 15 ? [iso(new Date(y, m, 1)), iso(new Date(y, m, 15))] : [iso(new Date(y, m, 16)), iso(new Date(y, m + 1, 0))];
+    if (r === "mes") return [iso(new Date(y, m, 1)), iso(new Date(y, m + 1, 0))];
+    if (r === "2m") return [iso(new Date(y, m - 1, 1)), iso(new Date(y, m + 1, 0))];
     if (r === "per") return [$("cDes").value || "0000-01-01", $("cHas").value || "9999-12-31"];
     return ["0000-01-01", "9999-12-31"];
   }
-  function filtrados() {
-    const [d, h] = rango(), toks = norm($("cBus").value).split(/\s+/).filter(Boolean);
-    return P.filter(o => o.fecha >= d && o.fecha <= h && toks.every(t => norm(o.nombre + " " + o.dependencia + " " + o.departamento).includes(t)) && (!$("cPend").checked || !o.pagado));
+  function clientes() {
+    const [d, h] = rango(), toks = norm($("cBus").value).split(/\s+/).filter(Boolean), g = {};
+    const hist = {}, ph = {}; PED.forEach(r => { hist[norm(r.cliente)] = (hist[norm(r.cliente)] || 0) + r.cantidad * r.precio_unitario; }); PAG.forEach(p => { ph[norm(p.cliente)] = (ph[norm(p.cliente)] || 0) + +p.monto; });
+    PED.filter(r => r.fecha >= d && r.fecha <= h).forEach(r => { const k = norm(r.cliente); (g[k] ||= { k, n: r.cliente, rows: [], u: new Set() }).rows.push(r); if (r.dependencia || r.departamento) g[k].u.add([r.dependencia, r.departamento].filter(Boolean).join(" · ")); });
+    PAG.filter(p => p.fecha >= d && p.fecha <= h).forEach(p => { const k = norm(p.cliente); (g[k] ||= { k, n: p.cliente, rows: [], u: new Set() }); });
+    return Object.values(g).map(c => { c.pagos = PAG.filter(p => norm(p.cliente) === c.k && p.fecha >= d && p.fecha <= h); c.cons = c.rows.reduce((s, r) => s + r.cantidad * r.precio_unitario, 0); c.pagP = c.pagos.reduce((s, p) => s + +p.monto, 0); c.saldo = (hist[c.k] || 0) - (ph[c.k] || 0); c.ubic = [...c.u].join(" / "); return c; })
+      .filter(c => toks.every(t => norm(c.n + " " + c.ubic + " " + PED.filter(r => norm(r.cliente) === c.k).map(r => r.dependencia + " " + r.departamento).join(" ")).includes(t)) && (!$("cPend").checked || c.saldo > 0.005))
+      .sort((a, b) => b.saldo - a.saldo || a.n.localeCompare(b.n));
   }
-  function estado(cl, d, h) {
-    let t = `🐾 Estado de cuenta — ${cl.n}${cl.u ? " (" + cl.u + ")" : ""}\n${$("cRango").value === "todo" ? "Todos los pedidos" : `Del ${fd(d)} al ${fd(h)}`}\n`;
-    const porDia = {}; cl.os.forEach(o => (porDia[o.fecha] ||= []).push(o));
-    Object.keys(porDia).sort().forEach(f => { t += `\n${fd(f)}\n`; porDia[f].forEach(o => { o.lineas.forEach(l => t += `  • ${l.cant} × ${l.producto} · ${$m(l.precio)} c/u = ${$m(l.cant * l.precio)}\n`); if (porDia[f].length > 1 || o.pagado) t += `  ${o.pagado ? "(pagado)" : ""}\n`; }); });
-    return t + `\nTotal: ${$m(cl.t)}\nPagado: ${$m(cl.pg)}\nDebe: ${$m(cl.t - cl.pg)}`;
+  function estado(c) {
+    const [d, h] = RG; let t = `🐾 Estado de cuenta — ${c.n}${c.ubic ? " (" + c.ubic + ")" : ""}\n${$("cRango").value === "todo" ? "Todos los pedidos" : `Del ${fd(d)} al ${fd(h)}`}\n`;
+    const dias = {}; ordenes(c.rows).forEach(o => (dias[o.fecha] ||= []).push(o));
+    Object.keys(dias).sort().forEach(f => { t += `\n${fd(f)}\n`; dias[f].forEach(o => o.lineas.forEach(l => t += `  • ${l.cant} × ${l.producto} · ${$m(l.precio)} c/u = ${$m(l.cant * l.precio)}\n`)); });
+    if (c.pagos.length) t += "\nPagos recibidos\n" + c.pagos.map(p => `  • ${fd(p.fecha)} — ${$m(+p.monto)}${p.nota ? " (" + p.nota + ")" : ""}`).join("\n") + "\n";
+    return t + `\nConsumo del periodo: ${$m(c.cons)}\nPagos del periodo: ${$m(c.pagP)}\nSaldo pendiente (total): ${$m(c.saldo)}`;
   }
   function consulta() {
-    $("cPer").hidden = $("cRango").value !== "per";
-    const os = filtrados(), g = {};
-    os.forEach(o => { const c = g[clave(o)] ||= { n: o.nombre, u: ub(o), os: [], t: 0, pg: 0, k: clave(o) }; c.os.push(o); c.t += total(o); if (o.pagado) c.pg += total(o); });
-    const cs = Object.values(g).sort((a, b) => (b.t - b.pg) - (a.t - a.pg) || a.n.localeCompare(b.n)), [d, h] = rango();
-    const T = cs.reduce((s, c) => s + c.t, 0), PG = cs.reduce((s, c) => s + c.pg, 0);
-    $("cRes").innerHTML = cs.length ? `<div class="card"><b>${cs.length} cliente(s)</b> · ${os.length} pedido(s) · Total ${$m(T)} · Pagado ${$m(PG)} · <b>Debe ${$m(T - PG)}</b></div>` + cs.map(c => {
-      const dias = {}; c.os.forEach(o => (dias[o.fecha] ||= []).push(o));
-      return `<details class="cli"><summary>${esc(c.n)} <small>${esc(c.u)}</small><br><span class="num">Total ${$m(c.t)} · Pagado ${$m(c.pg)} · <b>Debe ${$m(c.t - c.pg)}</b></span></summary>
-      ${Object.keys(dias).sort().map(f => `<div class="dia">${fd(f)}</div>` + dias[f].map(o => `<div class="ped">${o.lineas.map(l => `${l.cant} × ${esc(l.producto)} a ${$m(l.precio)} = ${$m(l.cant * l.precio)}`).join("<br>")}<br><b>${$m(total(o))}</b> <label class="ck" style="display:inline-flex;margin-left:.5rem"><input type="checkbox" data-pag="${o.id}" ${o.pagado ? "checked" : ""}> Pagado</label> <button class="sm" data-ed="${o.id}" type="button">Editar</button> <button class="sm" data-del="${o.id}" type="button">Borrar</button></div>`).join("")).join("")}
-      <div class="acc"><button class="sm" data-est="${esc(c.k)}" type="button">📋 Estado de cuenta</button><button class="sm" data-pagatodo="${esc(c.k)}" type="button">✔ Marcar todo pagado</button></div><div data-box="${esc(c.k)}"></div></details>`;
-    }).join("") : '<div class="card"><p class="muted">No hay pedidos con esos filtros.</p></div>';
-    consulta.cs = cs; consulta.rg = [d, h];
+    $("cPer").hidden = $("cRango").value !== "per"; RG = rango(); CS = clientes();
+    const C = CS.reduce((s, c) => s + c.cons, 0), Pg = CS.reduce((s, c) => s + c.pagP, 0), S = CS.reduce((s, c) => s + Math.max(c.saldo, 0), 0);
+    $("cRes").innerHTML = CS.length ? `<div class="card"><b>${CS.length} cliente(s)</b> · Consumo ${$m(C)} · Pagos ${$m(Pg)} · <b>Pendiente total ${$m(S)}</b></div>` + CS.map(c => {
+      const dias = {}; ordenes(c.rows).forEach(o => (dias[o.fecha] ||= []).push(o));
+      return `<details class="cli"><summary>${esc(c.n)} <small>${esc(c.ubic)}</small><br><span class="num">Consumo ${$m(c.cons)} · Pagos ${$m(c.pagP)} · <b>Debe ${$m(Math.max(c.saldo, 0))}</b>${c.saldo < -0.005 ? ` (a favor ${$m(-c.saldo)})` : ""}</span></summary>
+      ${Object.keys(dias).sort().map(f => `<div class="dia">${fd(f)}</div>` + dias[f].map(o => `<div class="ped">${o.lineas.map(l => `${l.cant} × ${esc(l.producto)} a ${$m(l.precio)} = ${$m(l.cant * l.precio)}`).join("<br>")}<br><b>${$m(total(o))}</b></div>`).join("")).join("")}
+      ${c.pagos.length ? `<div class="dia">Pagos del periodo</div>` + c.pagos.map(p => `<div class="ped">${fd(p.fecha)} — <b>${$m(+p.monto)}</b> ${p.nota ? `<span class="nota">${esc(p.nota)}</span>` : ""} <button class="sm" data-delpago="${p.id}" type="button">Borrar</button></div>`).join("") : ""}
+      <div class="dia">Registrar un pago</div><div class="pm"><input type="number" min="0" step="0.5" placeholder="Monto" data-pm="${esc(c.k)}"><input type="date" value="${iso(new Date())}" data-pf="${esc(c.k)}"><input placeholder="Nota (opcional)" data-pn="${esc(c.k)}"><button class="sm pri" data-pagar="${esc(c.k)}" type="button">Guardar pago</button></div>
+      <div class="acc"><button class="sm" data-est="${esc(c.k)}" type="button">📋 Estado de cuenta</button></div><div data-box="${esc(c.k)}"></div></details>`;
+    }).join("") : '<div class="card"><p class="muted">No hay clientes con esos filtros.</p></div>';
   }
-  $("cRes").addEventListener("click", e => {
-    const t = e.target, cs = consulta.cs || [];
-    if (t.dataset.ed) return cargar(P.find(o => o.id === t.dataset.ed));
-    if (t.dataset.del && confirm("¿Borrar este pedido?")) { P = P.filter(o => o.id !== t.dataset.del); guarda(KEY, P); listas(); return consulta(); }
-    if (t.dataset.est) { const c = cs.find(x => x.k === t.dataset.est), box = document.querySelector(`[data-box="${CSS.escape(t.dataset.est)}"]`);
-      box.innerHTML = '<pre class="burbuja"></pre><button class="sm" data-copiar="1" type="button">Copiar</button>'; box.querySelector("pre").textContent = estado(c, ...consulta.rg); }
-    if (t.dataset.copiar) { const txt = t.previousElementSibling.textContent; navigator.clipboard.writeText(txt).then(() => msg("Estado de cuenta copiado ✓"), () => msg("No pude copiar. Selecciona el texto y cópialo.", true)); }
-    if (t.dataset.pagatodo) { const c = cs.find(x => x.k === t.dataset.pagatodo); if (confirm(`¿Marcar como pagados los ${c.os.length} pedido(s) de ${c.n} en este periodo?`)) { const ids = new Set(c.os.map(o => o.id)); P = P.map(o => ids.has(o.id) ? Object.assign({}, o, { pagado: true }) : o); guarda(KEY, P); consulta(); } }
+  $("cRes").addEventListener("click", async e => {
+    const t = e.target; 
+    if (t.dataset.est) { const c = CS.find(x => x.k === t.dataset.est), box = document.querySelector(`[data-box="${CSS.escape(t.dataset.est)}"]`); box.innerHTML = '<pre class="burbuja"></pre><button class="sm" data-copiar="1" type="button">Copiar</button>'; box.querySelector("pre").textContent = estado(c); }
+    if (t.dataset.copiar) navigator.clipboard.writeText(t.previousElementSibling.textContent).then(() => msg("Estado de cuenta copiado ✓"), () => msg("No pude copiar. Selecciona el texto y cópialo.", true));
+    if (t.dataset.pagar) {
+      const k = t.dataset.pagar, q = a => document.querySelector(`[data-${a}="${CSS.escape(k)}"]`), monto = +q("pm").value, c = CS.find(x => x.k === k);
+      if (!(monto > 0)) return msg("Escribe el monto del pago.", true);
+      try { await sb("pagos", { method: "POST", body: [{ fecha: q("pf").value || iso(new Date()), cliente: c.n, monto: r2(monto), nota: q("pn").value.trim() || null }], headers: { Prefer: "return=minimal" } }); await cargar(); msg("Pago registrado ✓"); } catch (err) { msg(err.message, true); }
+    }
+    if (t.dataset.delpago && confirm("¿Borrar este pago?")) { try { await sb(`pagos?id=eq.${t.dataset.delpago}`, { method: "DELETE" }); await cargar(); msg("Pago borrado"); } catch (err) { msg(err.message, true); } }
   });
-  $("cRes").addEventListener("change", e => { if (e.target.dataset.pag) { P = P.map(o => o.id === e.target.dataset.pag ? Object.assign({}, o, { pagado: e.target.checked }) : o); guarda(KEY, P); consulta(); } });
   ["cBus", "cRango", "cDes", "cHas", "cPend"].forEach(i => $(i).addEventListener("input", consulta));
-  $("cXls").onclick = () => exportar(filtrados(), `cuentas-${iso(new Date())}.xlsx`);
+  $("cXls").onclick = () => { const ks = new Set(CS.map(c => c.k)), [d, h] = RG; exportar(PED.filter(r => ks.has(norm(r.cliente)) && r.fecha >= d && r.fecha <= h), PAG.filter(p => ks.has(norm(p.cliente)) && p.fecha >= d && p.fecha <= h), `cuentas-${iso(new Date())}.xlsx`); };
+  $("cXlsTodo").onclick = () => exportar(PED, PAG, `pedidos-mochis-${iso(new Date())}.xlsx`);
 
-  function pestana(t) { document.querySelectorAll("#pNav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pt === t)); $("pReg").hidden = t !== "reg"; $("pCta").hidden = t !== "cta"; if (t === "cta") consulta(); }
+  /* ----- Subir a la nube los pedidos guardados antes solo en este navegador ----- */
+  function migrarBoton() { const n = lee(KLOC, []).length; $("pMig").hidden = !n; $("pMig").textContent = `⬆ Subir a la nube los ${n} pedido(s) guardados en este navegador`; }
+  $("pMig").onclick = async () => {
+    const loc = lee(KLOC, []); if (!loc.length || !confirm(`Hay ${loc.length} pedido(s) guardados solo en este navegador. ¿Subirlos a la nube?`)) return;
+    try {
+      await cargar(true); const ya = new Set(PED.map(r => r.pedido_id).filter(Boolean)), rows = [], pagos = [];
+      loc.forEach(o => { if (ya.has(o.id)) return; o.lineas.forEach(l => rows.push(fila(o.id, o.fecha, o.nombre, o.dependencia, o.departamento, "", l))); if (o.pagado) pagos.push({ fecha: o.fecha, cliente: o.nombre, monto: r2(total(o)), nota: "Pagado al pedir (migrado)" }); });
+      for (let i = 0; i < rows.length; i += 200) await sb("pedidos", { method: "POST", body: rows.slice(i, i + 200), headers: { Prefer: "return=minimal" } });
+      if (pagos.length) await sb("pagos", { method: "POST", body: pagos, headers: { Prefer: "return=minimal" } });
+      try { localStorage.setItem(KLOC + "_subidos", localStorage.getItem(KLOC)); localStorage.removeItem(KLOC); } catch (e) {}
+      migrarBoton(); await cargar(); msg(`Listo: se subieron ${loc.length - (loc.length - new Set(rows.map(r => r.pedido_id)).size)} pedido(s).`);
+    } catch (e) { msg("No se pudo subir: " + e.message, true); }
+  };
+
+  function pestana(t) { document.querySelectorAll("#pNav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pt === t)); $("pReg").hidden = t !== "reg"; $("pDia").hidden = t !== "dia"; $("pCta").hidden = t !== "cta"; if (t === "dia") pintarDia(); if (t === "cta") consulta(); }
   $("pNav").addEventListener("click", e => { if (e.target.dataset.pt) pestana(e.target.dataset.pt); });
-  $("bPed").onclick = () => { const v = $("vPed"); v.hidden = !v.hidden; if (!v.hidden) { listas(); pintarDia(); v.scrollIntoView({ behavior: "smooth" }); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} } };
+  $("bPed").onclick = () => { const v = $("vPed"); v.hidden = !v.hidden; if (!v.hidden) { mostrar(); v.scrollIntoView({ behavior: "smooth" }); } };
   window.pedSync = () => { if (D && D.productos.length) guarda(KP, prods()); const raw = lineasRaw(); if (raw.some(l => l.producto || l.precio != null)) return; pintarLineas(); };
-  $("pFecha").value = iso(new Date()); pintarLineas(); listas(); pintarDia();
+  $("pFecha").value = iso(new Date()); $("dFecha").value = iso(new Date()); pintarLineas();
 })();
 
 /* ---------- Mensaje del día (WhatsApp) ---------- */
